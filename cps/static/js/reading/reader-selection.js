@@ -350,6 +350,20 @@
         audio.play().catch(fallback);
     }
 
+    function togglePlayback() {
+        if (selectionAudio) {
+            if (selectionAudio.paused) selectionAudio.play().catch(function () {});
+            else selectionAudio.pause();
+            return true;
+        }
+        if (window.speechSynthesis && window.speechSynthesis.speaking) {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            else window.speechSynthesis.pause();
+            return true;
+        }
+        return false;
+    }
+
     // 标记生效：更新会话内记录并同步页面标注
     // （＋补波浪线；－移除该词全部波浪线 span，即时可见）
     function applyWordUnknown(word, unknown) {
@@ -637,6 +651,7 @@
         isPopoverOpen: function () { return !!translationPopover; },
         popoverContainsNode: function (node) { return !!(translationPopover && node && translationPopover.contains(node)); },
         closePopover: closeTranslationPopover,
+        togglePlayback: togglePlayback,
         scheduleHide: schedulePopoverHide,
         cancelAutoHide: function () {
             if (popoverHideTimer) { clearTimeout(popoverHideTimer); popoverHideTimer = null; }

@@ -580,4 +580,4 @@
     - **验证**：新增 `tests/test_r295_oidc_callback_errors.py` 6 例（OAuthError、Authentik `?error=`、传输层异常、userinfo 请求失败、空 userinfo、日志口径含 state_present）；连带 OIDC 相关回归（test_oidc / oidc_admin_role / oidc_signup / r256 侧栏 / r225 读者位）共 **69 passed**。
     - **未做**：`home.haoshenqi.top` 的 AAAA 记录指向 NAS（IPv6 直连返回 fnOS 自签名证书，`requests` 走 IPv6 必 SSLError）属运维侧 DNS/证书问题，需人工处理，不在本 R 范围。
 
-296. **阅读与音频播放快捷键：空格播放暂停、Esc 退出弹框**（占号 2026-12-01，待回填）
+296. **阅读与音频播放快捷键：空格播放暂停、Esc 退出弹框**（占号 2026-12-01，2026-12-01 开发完成待验收）：空格复用阅读器状态机与既有播放按钮，覆盖 EPUB 正文、单段朗读、划词发音、新概念课级音频、独立 MP3 与可见原生媒体；Esc 关闭设置、AI 抽屉、邮件和 Bootstrap 模态，保留多层浮层逐层退出。输入/编辑、按钮/链接、IME、长按与组合键不接管；无播放器时保留滚屏。验证与交付明细见 `response.md` R296。

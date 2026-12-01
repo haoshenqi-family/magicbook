@@ -323,6 +323,8 @@
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     {# R114 输入法守卫：IME 组合期间的回车不提交表单/不触发搜索 #}
     <script src="{{ url_for('static', filename='js/ime_guard.js') }}"></script>
+    {# R296：全站空格播放/暂停；已有 Esc 分层的浮层不在共享脚本重复关闭 #}
+    <script src="{{ url_for('static', filename='js/shortcuts.js') }}"></script>
     {# R177（架构评审 B5）：全站 API 公共层（window.MBApi），必须先于 block js 的页面脚本 #}
     <script src="{{ url_for('static', filename='js/common/api.js') }}"></script>
     {% if current_user.is_authenticated and not current_user.is_anonymous %}
