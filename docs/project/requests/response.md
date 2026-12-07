@@ -380,6 +380,8 @@ merge 回主检出时为准（不足归档阈值）。
 - **主体**：只认 Flask 会话 `current_user`；未登录/无请求上下文记 `anonymous` 或 `system`，不读 `X-User` 之类请求头。
 - **验证**：`tests/test_audit_events.py` 5/5（登录成功/失败、下载、删书、配置脱敏、写失败不阻断）；全量 `pytest tests/` 1415 passed, 1 skipped。
 - **文档四问**：L1 无变化（无审计查询界面）；L2 无接口变化；L3 新增 `docs/product/admin/features/audit.md`；本次实现见 R297 LLD。
-- **状态**：开发完成待验收，未部署 dev；当前只落本地 SQLite，ES 汇聚待接。
+- **状态**：已部署 dev 待验收；当前只落本地 SQLite，ES 汇聚待接。
+- **dev 部署与实测（2026-12-07）**：push `develop` → `build END OK (11109bfb)`，`magicbook-dev` 容器重建后 healthy。用 `mbtester1030` 走真实 OIDC 登录（`dev-magicbook.haoshenqi.top` → Authentik → 回跳 `/home`），`audit_event` 落库 1 条：`action=user.login`、`result=success`、`actor_type=user`、`actor_id=12`、`actor_name=mbtester1030`、`client_ip=125.119.45.184`、`detail={"source":"oidc"}`，`event_id` 为 UUID。表结构与契约逐字段一致（16 列）。
+- **说明**：dev 已启用 Authentik OIDC，本地密码登录被禁用（`POST /login` 302 到 OIDC），因此以 OIDC 登录作为写入证据；`user.login_failed` 分支由单测覆盖，dev 未做失败登录实测。
 
 **台账总结**：`requests.md` R297 回填；`response.md` 写入后 9 节，未触发归档。冲突记录：无。
