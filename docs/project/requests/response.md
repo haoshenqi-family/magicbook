@@ -5,6 +5,8 @@
 
 **归档索引**
 
+- `response-archive/response-R286-R287.md`：R286 生词悬停释义卡 / R287 划词翻译与生词划线拆分——2026-12-07 R297 写入触发轮转搬移，原样搬移不改写
+
 - `response-archive/response-R285.md`：R285 · Buddy 头顶滚动复习气泡（2026-11-06）——2026-12-01 R296 写入触发轮转搬移，原样搬移不改写
 
 - `response-archive/response-R283-R284.md`：R283（tabBar「伴读」改「AI」）+ R284（页面引导入口下线）——2026-11-27 R295 写入触发轮转搬移，原样搬移不改写
@@ -130,90 +132,6 @@
 ---
 
 > 归档索引：[response-R01-R31.md](response-archive/response-R01-R31.md) · [response-R32-R49.md](response-archive/response-R32-R49.md) · [response-R50.md](response-archive/response-R50.md) · [response-R51-R70.md](response-archive/response-R51-R70.md) · [response-R70-R80.md](response-archive/response-R70-R80.md) · [response-R81-R101.md](response-archive/response-R81-R101.md) · [response-R102-R110.md](response-archive/response-R102-R110.md) · [response-R111-R119.md](response-archive/response-R111-R119.md)（2026-10-08 R129 补账搬移）· [response-R120-R125.md](response-archive/response-R120-R125.md)（2026-10-08 R135 写入触发搬移，含 R134 登记的窗口欠账补账）· [response-R126-R131.md](response-archive/response-R126-R131.md)（2026-10-09 R141 写入触发轮转搬移）· [response-R132-R133.md](response-archive/response-R132-R133.md)（2026-10-10 R143 写入触发轮转搬移） · [response-R134.md](response-archive/response-R134.md)（2026-10-10 R144 写入触发轮转搬移） · [response-R135-R137.md](response-archive/response-R135-R137.md)（2026-10-10 R147 写入触发轮转搬移，含 R145/R146 两次写入的窗口欠账补账） · [response-R138.md](response-archive/response-R138.md)（2026-10-11 R152 写入触发轮转搬移） · [response-R139.md](response-archive/response-R139.md)（2026-10-11 R153 写入触发轮转搬移） · [response-R140.md](response-archive/response-R140.md)（2026-10-11 R153 复核后的补搬——R152 写入时搬走 R138 后窗口仍为 11） · [response-R141-R142.md](response-archive/response-R141-R142.md)（2026-10-11 R155 集成时窗口超限搬移） · [response-R144-R153.md](response-archive/response-R144-R153.md)（2026-10-12 R161 写入触发轮转搬移，清并行欠账 R144–R153） · [response-R154.md](response-archive/response-R154.md)（2026-10-12 R165 写入触发轮转搬移） · [response-R155-R156.md](response-archive/response-R155-R156.md)（2026-10-13 R166 写入触发轮转搬移，含同日同编号「细筛」那条） · [response-R157.md](response-archive/response-R157.md)（2026-10-13 R166 分支 merge origin/develop 后窗口仍达 11，续搬最旧一节） · [response-R156-mic.md](response-archive/response-R156-mic.md) · [response-R158.md](response-archive/response-R158.md)（2026-10-13 R168 写入触发轮转搬移）（2026-10-13 R167 写入触发轮转搬移；与 response-R155-R156.md 里的同编号「细筛」条目不同事） · [response-R160-R164.md](response-archive/response-R160-R164.md)（2026-10-14 R172 写入触发轮转搬移，窗口转入 R161 起） · [response-R161-R162.md](response-archive/response-R161-R162.md)（2026-10-14 R173 写入触发轮转搬移，窗口转入 R165 起） · [response-R165-R173.md](response-archive/response-R165-R173.md)（2026-10-15 R183 写入触发轮转搬移，窗口转入 R174 起） · [response-R174-R177.md](response-archive/response-R174-R177.md)（2026-10-16 R185 写入触发轮转搬移，窗口转入 R178 起） · [response-R175.md](response-archive/response-R175.md)（2026-10-16 R188 写入触发轮转搬移） · [response-R214-C.md](response-archive/response-R214-C.md)（2026-10-25 R229 写入触发轮转搬移：R214 子项 C 整本任务代价面板；与既有 response-R214.md（子项 A）不同事） · [response-R238.md](response-archive/response-R238.md)（2026-10-29 R250 / R252 并行写入轮转，原样搬移不改写） · [response-R239.md](response-archive/response-R239.md)（2026-10-29 R250 / R252 合并后窗口达 11 节轮转） · [response-R244.md](response-archive/response-R244.md)（2026-10-29 R250 / R252 合并后窗口达 11 节轮转） · [response-R243.md](response-archive/response-R243.md)（2026-10-29 R254 写入触发轮转搬移） · [response-R246.md](response-archive/response-R246.md)（2026-10-30 R256 写入触发轮转搬移） · [response-R247.md](response-archive/response-R247.md)（2026-10-31 R257 写入触发轮转搬移） · [response-R248.md](response-archive/response-R248.md)（2026-10-31 R258 写入触发轮转搬移） · [response-R253.md](response-archive/response-R253.md)（2026-11-01 R263 写入触发轮转搬移） · [response-R254.md](response-archive/response-R254.md)（2026-11-02 R267 写入触发轮转搬移）
-
-## R286 · 生词悬停释义卡：去掉「问号指针」，悬停即出释义（2026-11-06）
-
-**对 R286 的回应**：用户 12:41 截图「magicbook 划词翻译显示问号」，并在四个形态里选定
-「悬停弹 MagicLens 同款气泡」。R284 否决的是**形态**（原生 tooltip / 自绘小卡），
-本轮按参考图重做，并把用户实际看到的「问号」这一层一并处理。
-
-- **「问号」不是文案，是指针**：`.reading-vocabulary-unknown{cursor:help}` 让鼠标一停生词
-  就变成问号指针；而 `span.title` 自 R268 已下线，悬停没有任何释义落点。父页 `reader.css`
-  与注入 iframe 的 `READER_TOOLS_STYLE` 两处同改 `pointer`（R268 的教训：只改一处等于没改）。
-- **卡片形态**：`.reading-vocab-card`（白卡 + 词条 + 释义 + `译/详/🔊/认识/生词/AI/✕` 胶囊），
-  挂父页 body、坐标按 `frameElement` 换算，与划词气泡同一套口径；悬停 140ms 确认后弹出，
-  触屏点一下弹出。关闭路径：✕ / Esc / 翻页 / 点卡外 / 正文 mousedown / 正文滚动 /
-  「标认识」成功后；与划词气泡互斥（开卡收气泡，拖选出译文收卡）。
-- **顺手挖出一个真 bug**：`ReaderSelection.setHost` 只接了 `markVocabulary` /
-  `buildSpeechUtterance`，装配层一直在传的 `getWordRecord` / `applyWordRecord` /
-  `startWholeBookProgressPolling` 被静默丢弃——于是「＋标生词」不画波浪线、「－标认识」
-  不拆线、＋/－ 高亮永不亮，卡片也读不到 `record.gloss`。本轮补接三条通道，
-  并把气泡 ＋/－ 与卡片「认识/生词」收敛到同一个 `markWord()`。
-- **计费边界**：卡片释义取 analyze 回传的词典首义项（零请求零计费）；缺释义时**不**自动
-  发翻译请求（单词未命中词典会走 LLM 计费，悬停不能悄悄扣积分），由用户点「译」显式触发。
-- **验证**：`tests/test_r286_vocab_hover_card.py` 6 例；定向回归 25 passed；阅读器/词汇
-  子集 273 passed（`test_reading_tts_service.py` 的 44 例为 pytest tmpdir 在沙箱里的
-  `FileExistsError`，develop 上同样复现，与本轮无关）；无头 Chrome 加载真实 JS/CSS 冒烟，
-  卡片形态与参考图一致。**未真机**：真实 EPUB 分栏、深色主题对比度、触屏点按待线上验收。
-
-**台账总结**：`requests.md` 第 286 条本处回填；`response.md` 写入前 10 节、本次 11 节，
-按「写入即检查」把最旧一节 R275 原样搬入 `response-archive/response-R275.md` 并在顶部
-归档索引登记，窗口回到 10 节。编号：285 已被「Buddy 头顶滚动复习气泡」占号（并行会话），
-本轮取 286；无撞号、无冲突分支。
-
-## R287 · 划词翻译与生词划线拆成两条独立功能（2026-11-06）
-
-**对 R287 的回应**：R286 上线半小时后用户补全口径——不是修 bug，是纠形：
-
-> 「划词翻译和生词划线是两个功能。生词划线仅自动标识生词即可，若用户打开了生词自动翻译
-> 显示开关，生词后（里）显示词义。划词翻译适用于任何地方，不仅限于生词。未标注生词的单词
-> 也可以。划词如果是英文单词，自动翻译。如果非英文单词，需要点击译字才翻译（避免用户只是
-> 为了选中复制等其他非翻译场景浪费 token）。」
-
-对照代码，R286 有三处不符，本轮全部改掉：
-
-- **两条功能解耦**：`translateSelection` 去掉 `readingVocabularyEnabled` 依赖——关掉生词功能，
-  划词翻译照常可用（此前被生词开关绑死）。
-- **单词自动、非单词点译**：新增 `openTranslationFor()` 作为唯一入口。单个英文单词打开即请求；
-  非单词只出原文预览 + `译`/`AI`，**一个请求都不发**，点「译」才发。此前任何选区都直接送 LLM，
-  用户框选长段只为复制时也照烧 token。
-- **悬停生词不再另造 UI**：删除 R286 的 `.reading-vocab-card`（DOM/样式/状态/导出 + `epub.js`
-  三处钩子），`bindVocabHover` 140ms 确认后把 span 矩形喂给 `openTranslationFor`——内容就是
-  那一次划词翻译的结果，同一个气泡、同一份自动隐藏与关闭路径。触屏点一下等价于悬停。
-- 保留 R286 的两项附带修复：`cursor:help → pointer`（父页 + 注入 iframe 两处）、`setHost`
-  补接 `getWordRecord`/`applyWordRecord`/`startWholeBookProgressPolling`。
-
-**验证**：`tests/test_r287_selection_vs_vocab.py` 7 例；定向回归 26 passed。无头 Chrome 加载
-真实 JS/CSS 冒烟（`$.ajax` 打桩计数）：悬停生词 1 条 POST 并出译文；选中英文句子 0 条 POST，
-只出 `译`/`AI`；选中中文 0 条 POST；点「译」后 1 条 POST 出结果。**未真机**：触屏点按与真实
-EPUB 分栏定位待线上验收。
-
-**文档**：`reading-vocabulary.md` 重写为「两条独立功能 + 一条链路两种触发 + 历史沿革」，把
-三处过期事实一并修正——① 概述里的「学习记录」（字段 R139 已删）；② 「三端点暂无前端调用方」
-（一直有调用方）；③ §2 里与悬停并存的「点击弹释义 + 上次：书·章节」（2026-09-14 就下线了）。
-L1 `readme/reading.md` 拆成两条用户文案；L2 `reading/interface.md` 同步修正。R286 的 LLD
-与需求基线小节均标注「已被 R287 取代」，不重写正文。
-
-**台账总结**：`requests.md` 第 287 条本处回填；`response.md` 写入前 10 节、本次 11 节，把最旧
-一节 R277 原样搬入 `response-archive/response-R277.md` 并登记索引，窗口回到 10 节
-（R276 早已由并行会话的 R285/R286 merge 轮转归档，本轮复核未重复）。
-
-**补记（14:20，用户当场纠正）**：上文「扩展侧没有 hover」是我的错判，纠正三点——
-① magiclens **R20/R21 本来就实现了「悬浮生词即出划词气泡」**（`highlight.js` 的
-`onMouseMove` → `__magicLensShowWordBubble(word, rect, 'hover')`，200ms 稳定延迟 / 150ms
-离词宽限），② **R24 起支持同源 iframe 内悬浮**（书页正文正是这种 iframe，矩形按 `frameElement`
-叠加到顶层视口），③ 命中范围与内置一致，只对**已高亮（生词）**的 `nodeRaws` 生效。
-所以「扩展接管高亮 → 内置不画线 → 悬停没人管」这个担心不成立：接管期间悬停也归扩展，
-用户那句「两者功能一致，留一个」正是现状——同一页面任何时候只有一个气泡属主。
-改动仅文档：修正 R287 LLD 的错句、在 `reading-vocabulary.md` 的历史沿革里记下扩展侧悬停的
-版本坐标（R20/R21、R24、R37、R57），免得下次又把「扩展没悬停」当成待办重新实现一遍。
-
-**补记（14:25，口径落定）**：扩展接管高亮时「生词行内释义」开关不生效——用户判定为**不重要、
-默认也不启用**，只把结论写进文档，不改代码、不给扩展加浮层、也不在正文里插 span（那会扰乱
-扩展的 token 区间）。已记入 L1 `readme/reading.md`、L3 `reading-vocabulary.md` §2.1 与概述表、
-需求基线 §R287 第 5 条，作为**已知限制**（不是待办）。
-
----
 
 ## 2026-11-07 · R288 新增 dev 测试环境（dev-magicbook）与双环境发版流程
 
@@ -450,3 +368,18 @@ merge 回主检出时为准（不足归档阈值）。
 
 **台账总结**：`requests.md` R296 已回填为开发完成待验收；`response.md` 写入后 11 节，按十条窗口把最旧 R285 原样搬入 `response-archive/response-R285.md` 并登记索引。无撞号、无跨需求冲突。
 
+
+## R297 · 审计能力接入：登录/登出/下载/删书/配置与用户管理审计（2026-12-07）
+
+**对 R297 的回应**：magicbook 此前只有业务日志，回答不了「哪个用户下载/删了哪本书、哪个管理员改了配置」。
+
+- **落库**：新增 `ub.AuditEvent` 映射 `audit_event` 表（只追加），`add_missing_tables()` 负责老库补建；字段与 ops 契约一致（`event_id/occurred_at/service/actor_*/action/target_*/result/reason/trace_id/client_ip/user_agent/detail`）。
+- **会话隔离（本轮修复）**：最初复用业务 `scoped_session`，审计 commit 会把调用点未完成的业务事务提前提交、rollback 又会把业务写入一起回滚。改为独立 engine + `audit_session`（`busy_timeout=60`），`dispose()` 一并释放；`audit.py` 走 `ub.audit_session or ub.session`。
+- **覆盖动作**：`web.py` 登录成功（password / ldap / ldap_fallback）与失败、登出；`oidc.py` OIDC 登录成功；`helper.py` 下载（web/OPDS/Kobo 汇聚点）；`editbooks.py` 删书；`admin.py` 配置更新（只记键名，不记值）与用户新增/修改/删除。
+- **顺序修正（本轮修复）**：删书审计原先写在 `book.delete` 之后、`calibredb.session.commit()` 之前，删除失败时审计已有「成功」记录；两处统一移到 commit 之后。
+- **主体**：只认 Flask 会话 `current_user`；未登录/无请求上下文记 `anonymous` 或 `system`，不读 `X-User` 之类请求头。
+- **验证**：`tests/test_audit_events.py` 5/5（登录成功/失败、下载、删书、配置脱敏、写失败不阻断）；全量 `pytest tests/` 1415 passed, 1 skipped。
+- **文档四问**：L1 无变化（无审计查询界面）；L2 无接口变化；L3 新增 `docs/product/admin/features/audit.md`；本次实现见 R297 LLD。
+- **状态**：开发完成待验收，未部署 dev；当前只落本地 SQLite，ES 汇聚待接。
+
+**台账总结**：`requests.md` R297 回填；`response.md` 写入后 9 节，未触发归档。冲突记录：无。

@@ -14,7 +14,7 @@ from joserfc import jwt as jose_rfc_jwt
 from joserfc.jwk import KeySet
 from joserfc.jws import JWSRegistry
 from sqlalchemy import func
-from . import ub, log, constants
+from . import ub, log, constants, audit
 from .cw_login import login_user
 from .landing import landing_endpoint
 from .redirect import get_redirect_location
@@ -425,6 +425,9 @@ def _finish_callback():
         user.oidc_subject = subject
         ub.session.commit()
     login_user(user, remember=True)
+    audit.write_event("user.login", "user", user.id, "success",
+                      actor_type="user", actor_id=str(user.id), actor_name=user.name,
+                      detail={"source": "oidc"})
 
     # 用 Authentik id_token 向 moon-well 换取 access_token，
     # 存入 session 供阅读器代理接口透传 Authorization: Bearer。

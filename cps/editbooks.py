@@ -39,7 +39,7 @@ from sqlalchemy.sql.expression import func
 
 from . import constants, logger, isoLanguages, gdriveutils, uploader, helper, kobo_sync_status
 from .clean_html import clean_string
-from . import config, ub, db, calibre_db
+from . import config, ub, db, calibre_db, audit
 from .services.worker import WorkerThread
 from .tasks.upload import TaskUpload
 from .render_template import render_title_template
@@ -1105,6 +1105,11 @@ def delete_book_from_UI(book_id, book_format, location=""):
                 if book_format.upper() in ['KEPUB', 'EPUB', 'EPUB3']:
                     kobo_sync_status.remove_synced_book(book.id, True)
             calibre_db.session.commit()
+            # 审计在业务提交之后写：提交前的 calibre 事务还没落库，先记 success
+            # 会造出「审计说有、库里没有」的假证据。
+            audit.write_event("book.delete", "book", book_id, "success",
+                              detail={"format": (book_format or "ALL").upper(),
+                                      "title": (book.title or "")[:200]})
         except Exception as ex:
             log.error_or_exception(ex)
             calibre_db.session.rollback()
@@ -1128,6 +1133,8 @@ def delete_book_from_table(book_id):
                         "message": error}
             delete_whole_book(book_id, book)
             calibre_db.session.commit()
+            audit.write_event("book.delete", "book", book_id, "success",
+                              detail={"format": "ALL", "title": (book.title or "")[:200]})
             if error:
                 return {"location": url_for("edit-book.show_edit_book", book_id=book_id),
                            "type": "warning",
