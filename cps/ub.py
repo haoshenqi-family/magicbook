@@ -59,6 +59,7 @@ from .string_helper import strip_whitespaces
 log = logger.create()
 
 session = None
+audit_session = None
 app_DB_path = None
 Base = declarative_base()
 searched_ids = {}
@@ -556,6 +557,39 @@ class Downloads(Base):
         return '<Download %r' % self.book_id
 
 
+class AuditEvent(Base):
+    """审计事件（契约见 ../ops/docs/audit-contract-2026-12.md）。
+
+    Why 单独一张只追加表：app.db 里没有可信的「谁做了什么」记录（downloads 只有
+    book_id/user_id、user 表没有时间字段），排障与追责只能翻文本日志；审计事件
+    必须能按 actor/target/action 查询，且业务代码不依赖它是否写入成功。
+
+    Why 字段与 ES 契约逐字对齐：后续 filebeat / 同步任务把行直接转成 JSON 推 ES，
+    不需要再做字段映射；detail 存 JSON 文本（SQLite 无 flattened 类型）。
+    """
+    __tablename__ = 'audit_event'
+
+    id = Column(Integer, primary_key=True)
+    event_id = Column(String(64), unique=True, nullable=False)
+    occurred_at = Column(DateTime, nullable=False)
+    service = Column(String(32), nullable=False, default='magicbook')
+    actor_type = Column(String(16), nullable=False)
+    actor_id = Column(String(64))
+    actor_name = Column(String(255))
+    action = Column(String(64), nullable=False)
+    target_type = Column(String(32))
+    target_id = Column(String(64))
+    result = Column(String(16), nullable=False)
+    reason = Column(String(1000))
+    trace_id = Column(String(64))
+    client_ip = Column(String(64))
+    user_agent = Column(String(512))
+    detail = Column(String)
+
+    def __repr__(self):
+        return '<AuditEvent %r %r %r>' % (self.action, self.result, self.target_id)
+
+
 # Baseclass representing allowed domains for registration
 class Registration(Base):
     __tablename__ = 'registration'
@@ -615,6 +649,10 @@ def add_missing_tables(engine, _session):
         ArchivedBook.__table__.create(bind=engine)
     if not engine.dialect.has_table(engine.connect(), "thumbnail"):
         Thumbnail.__table__.create(bind=engine)
+    # 审计表（2026-12）：既有库不会因模型多了一张表就自动长出来，必须显式补建；
+    # 新建库由 init_db 的 create_all 带出，这里的 exists 判断保证可重复执行。
+    if not engine.dialect.has_table(engine.connect(), "audit_event"):
+        AuditEvent.__table__.create(bind=engine)
 
 
 # migrate all settings missing in registration table
@@ -779,6 +817,7 @@ def init_db_thread():
 def init_db(app_db_path):
     # Open session for database connection
     global session
+    global audit_session
     global app_DB_path
 
     app_DB_path = app_db_path
@@ -787,6 +826,15 @@ def init_db(app_db_path):
     Session = scoped_session(sessionmaker())
     Session.configure(bind=engine)
     session = Session()
+
+    # 审计必须独立于业务会话：审计若复用 session，commit 会把调用点尚未完成的
+    # 业务事务提前提交、rollback 又会把业务写入一起回滚。独立连接 + 60s
+    # busy_timeout 让审计只在自己的短事务里落库，失败也回滚不到业务。
+    audit_engine = create_engine('sqlite:///{0}'.format(app_db_path), echo=False,
+                                 connect_args={'timeout': 60})
+    AuditSession = scoped_session(sessionmaker())
+    AuditSession.configure(bind=audit_engine)
+    audit_session = AuditSession()
 
     # NOTE: AI tables (ai_*) intentionally do NOT live on ub.Base. They use
     # their own base + engine (cps.ai.database), so they must NOT be created
@@ -842,7 +890,7 @@ def get_new_session_instance():
 
 
 def dispose():
-    global session
+    global session, audit_session
 
     old_session = session
     session = None
@@ -854,6 +902,18 @@ def dispose():
         if old_session.bind:
             try:
                 old_session.bind.dispose()
+            except Exception:
+                pass
+    old_audit = audit_session
+    audit_session = None
+    if old_audit:
+        try:
+            old_audit.close()
+        except Exception:
+            pass
+        if old_audit.bind:
+            try:
+                old_audit.bind.dispose()
             except Exception:
                 pass
 

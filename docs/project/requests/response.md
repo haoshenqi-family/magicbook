@@ -5,6 +5,12 @@
 
 **归档索引**
 
+- `response-archive/response-R286-R287.md`：R286 生词悬停释义卡 / R287 划词翻译与生词划线拆分——2026-12-07 R297 写入触发轮转搬移，原样搬移不改写
+
+- `response-archive/response-R285.md`：R285 · Buddy 头顶滚动复习气泡（2026-11-06）——2026-12-01 R296 写入触发轮转搬移，原样搬移不改写
+
+- `response-archive/response-R283-R284.md`：R283（tabBar「伴读」改「AI」）+ R284（页面引导入口下线）——2026-11-27 R295 写入触发轮转搬移，原样搬移不改写
+
 - `response-archive/response-R280-R281.md`：R280（小程序 AI 伴读通用对话 + 生词本下掉）+ R281（白名单报错带运行时 AppID）——2026-11-08 R290 写入前窗口已有 11 节，连同本次新增一并压回 10 节，原样搬移不改写
 
 - `response-archive/response-R277.md`：R277 · 请求失败必须自己说清原因（2026-11-03）——2026-11-06 R287 写入触发轮转搬移，原样搬移不改写
@@ -126,168 +132,6 @@
 ---
 
 > 归档索引：[response-R01-R31.md](response-archive/response-R01-R31.md) · [response-R32-R49.md](response-archive/response-R32-R49.md) · [response-R50.md](response-archive/response-R50.md) · [response-R51-R70.md](response-archive/response-R51-R70.md) · [response-R70-R80.md](response-archive/response-R70-R80.md) · [response-R81-R101.md](response-archive/response-R81-R101.md) · [response-R102-R110.md](response-archive/response-R102-R110.md) · [response-R111-R119.md](response-archive/response-R111-R119.md)（2026-10-08 R129 补账搬移）· [response-R120-R125.md](response-archive/response-R120-R125.md)（2026-10-08 R135 写入触发搬移，含 R134 登记的窗口欠账补账）· [response-R126-R131.md](response-archive/response-R126-R131.md)（2026-10-09 R141 写入触发轮转搬移）· [response-R132-R133.md](response-archive/response-R132-R133.md)（2026-10-10 R143 写入触发轮转搬移） · [response-R134.md](response-archive/response-R134.md)（2026-10-10 R144 写入触发轮转搬移） · [response-R135-R137.md](response-archive/response-R135-R137.md)（2026-10-10 R147 写入触发轮转搬移，含 R145/R146 两次写入的窗口欠账补账） · [response-R138.md](response-archive/response-R138.md)（2026-10-11 R152 写入触发轮转搬移） · [response-R139.md](response-archive/response-R139.md)（2026-10-11 R153 写入触发轮转搬移） · [response-R140.md](response-archive/response-R140.md)（2026-10-11 R153 复核后的补搬——R152 写入时搬走 R138 后窗口仍为 11） · [response-R141-R142.md](response-archive/response-R141-R142.md)（2026-10-11 R155 集成时窗口超限搬移） · [response-R144-R153.md](response-archive/response-R144-R153.md)（2026-10-12 R161 写入触发轮转搬移，清并行欠账 R144–R153） · [response-R154.md](response-archive/response-R154.md)（2026-10-12 R165 写入触发轮转搬移） · [response-R155-R156.md](response-archive/response-R155-R156.md)（2026-10-13 R166 写入触发轮转搬移，含同日同编号「细筛」那条） · [response-R157.md](response-archive/response-R157.md)（2026-10-13 R166 分支 merge origin/develop 后窗口仍达 11，续搬最旧一节） · [response-R156-mic.md](response-archive/response-R156-mic.md) · [response-R158.md](response-archive/response-R158.md)（2026-10-13 R168 写入触发轮转搬移）（2026-10-13 R167 写入触发轮转搬移；与 response-R155-R156.md 里的同编号「细筛」条目不同事） · [response-R160-R164.md](response-archive/response-R160-R164.md)（2026-10-14 R172 写入触发轮转搬移，窗口转入 R161 起） · [response-R161-R162.md](response-archive/response-R161-R162.md)（2026-10-14 R173 写入触发轮转搬移，窗口转入 R165 起） · [response-R165-R173.md](response-archive/response-R165-R173.md)（2026-10-15 R183 写入触发轮转搬移，窗口转入 R174 起） · [response-R174-R177.md](response-archive/response-R174-R177.md)（2026-10-16 R185 写入触发轮转搬移，窗口转入 R178 起） · [response-R175.md](response-archive/response-R175.md)（2026-10-16 R188 写入触发轮转搬移） · [response-R214-C.md](response-archive/response-R214-C.md)（2026-10-25 R229 写入触发轮转搬移：R214 子项 C 整本任务代价面板；与既有 response-R214.md（子项 A）不同事） · [response-R238.md](response-archive/response-R238.md)（2026-10-29 R250 / R252 并行写入轮转，原样搬移不改写） · [response-R239.md](response-archive/response-R239.md)（2026-10-29 R250 / R252 合并后窗口达 11 节轮转） · [response-R244.md](response-archive/response-R244.md)（2026-10-29 R250 / R252 合并后窗口达 11 节轮转） · [response-R243.md](response-archive/response-R243.md)（2026-10-29 R254 写入触发轮转搬移） · [response-R246.md](response-archive/response-R246.md)（2026-10-30 R256 写入触发轮转搬移） · [response-R247.md](response-archive/response-R247.md)（2026-10-31 R257 写入触发轮转搬移） · [response-R248.md](response-archive/response-R248.md)（2026-10-31 R258 写入触发轮转搬移） · [response-R253.md](response-archive/response-R253.md)（2026-11-01 R263 写入触发轮转搬移） · [response-R254.md](response-archive/response-R254.md)（2026-11-02 R267 写入触发轮转搬移）
-
-## R283 · 修改意见（挂 R280）：tabBar「伴读」改为「AI」（2026-11-05）
-
-**对 R283 的回应**：用户 12:32 原话「伴读改为AI」。先核清「伴读」在小程序里的 4 处
-用户可见文案（底栏 / 导航栏标题 / 页内标题 / 登录页品牌副标题）与 README、注释里的分布，
-再交互确认口径：**只改 tabBar**，其余功能名仍「AI 伴读」；改完立刻重传体验版。
-
-- **为什么不是全局替换**：「AI 伴读」在网页阅读器抽屉、伙伴系统与 moon-well 场景名里
-  是既有能力名，全局替换会污染无关模块。本次只是底栏入口标签的用词收敛。
-- **改动只有一行**：`app.json` tabBar 第二项 `text: "伴读"` → `"AI"`，`pagePath` 仍是
-  `pages/chat/chat`；接口、请求体、prompt 与后端零改动，moon-well 不受影响。
-- **守卫同时钉「改了」与「没越界」**：新增 `tests/test_r283_tab_ai.py`，断言四项文案
-  `["复习", "AI", "词汇量", "我"]` 与 `pagePath` 不变，并反向断言 `chat.json` /
-  `chat.wxml` / `login.wxml` 仍含「AI 伴读」——防止后续顺手把功能名一起改掉造成口径漂移。
-  R280 静态锁里写死的「伴读」同步改为「AI」，R275 注释补 R283 标注。
-- **验证**：小程序静态锁 **54 passed**（R271–R283，排除 R279 后端集成用例）；
-  `app.json` JSON 解析通过，四项 tab 实值回读正确。
-- **状态**：**已上线待验收**（复用验收期驻留 worktree `../magicbook-r280-ai-chat`，
-  分支 `feat/r280-ai-chat`，已 merge 并 push `origin/develop`；体验版 `1.0.1` 已上传，
-  65.3 KB / 66,836 Byte；待后台设为体验版并真机验收，通过后才置 Completed）。
-- **状态回写**：修改意见按治理「必须挂到已有需求 / 任务、不做无主修复」，**不新建
-  PingCode idea**，挂 `MB-239`（`xB0tmxqa`，R280 载体，仍 `In progress`，
-  待真机验收后才置 `Completed`）。本轮虽占号 R283，但 worktree 按
-  「一次会话一个 worktree / 验收期驻留续作」复用 r280 树，不新开。
-- **部署**：只改小程序包，不涉及后端；上传源为主检出 `develop@a3a205e5`，沿用 CLI
-  服务端口 13564，且不带 `--info-output`（R280 实测会触发 IDE `code 17` 二维码路径报错）。
-  `cli upload -v 1.0.1` 返回 ✔ upload，TOTAL **65.3 KB / 66,836 Byte**；
-  比 R280 的 `1.0.0`（66,840 Byte）少 4 字节，正好是「伴读」6B → 「AI」2B 的差值。
-
-**台账总结**：`requests.md` 第 283 条本处回填；`response.md` 写入前 10 节、本次 11 节，
-最旧一节 R273（小程序邮箱登录）原样搬入 `response-archive/response-R273.md` 并在顶部登记索引。
-
-## R284 · 页面引导入口下线，只保留右上角 Help（2026-11-06）
-
-**对 R284 的回应**：用户口径「页面上的引导入口全部下线掉。只保留右上角的帮助的入口」。
-修改意见挂 R226 后续，不新建 PingCode idea。
-
-- **唯一入口**：右上角 Help 下拉的 `#top_onboarding`。断开 `onboarding.js`
-  `runSegment` 的自动邀请 / 右下常驻按钮与 `showEntryAgainIfNeeded` 的收尾重挂；
-  删 `/reading/settings` 引导区块与 `reading-preferences.js` 转发。
-- **函数体保留**：`showInvite` / `showReaderHelp` 仍在但不再调用——R111/R226 视觉守卫
-  锁其几何与文案形制，删除会让那批守卫失去锚点。`read.html` 挂载点保留，导览从 Help
-  启动后仍可跨页续到阅读器段。
-- **文案同源**：收尾卡改指右上角 Help，`i18n_seed.html` + zh po/mo 同步；只重编译
-  zh_Hans_CN 的 mo（整树编译会撞上 `it` 语既有的 `unknown named placeholder 'nome'`）。
-- **验证**：更新 `test_reader_r226_acceptance.py`（R226 断言改「调用链断开」）与
-  `test_onboarding_tour.py`（中文种子词条）；定向回归全绿，`node --check` 通过。
-
-**已否决并撤销（12:31，用户「撤销我这两轮改动」）**：同批做过的「恢复生词 hover
-释义」（`span.title = gloss`）与「hover 即时释义卡 + 划词翻译兜底 + 去掉
-`cursor:help`」两轮改动全部回滚。起因是用户随后给出参考截图，明确期望的是
-**MagicLens 扩展的划词气泡**（紫色 `#8b5cf6` 波浪线 + 译/详/🔊/认识/生词/AI/✕），
-不是 magicbook 内置 hover 卡片；扩展接管高亮时内置 `markVocabulary` 让位，
-内置改动本就不会执行。回滚范围：`epub.js` / `reader.css` / `reader-core.js`
-恢复到 R284 之前、删除 `tests/test_r284_hover_gloss.py`、L2 `reading-vocabulary.md`
-与 L1 生词条目回退；引导入口下线部分全部保留。生词链路回到 R268 原状。
-
-- **状态**：已上线待验收；worktree `../magicbook-r284-hover-gloss-onboarding` /
-  分支 `feat/r284-hover-gloss-onboarding` 原样保留，真机验收通过后才 `worktree remove`
-  → `branch -d`。
-
-**台账总结**：`requests.md` 第 284 条本处回填；`response.md` 写入前 10 节、本次 11 节，
-按「写入即检查」把最旧一节 R274 原样搬入 `response-archive/response-R274.md`
-并在顶部归档索引登记，窗口回到 10 节。冲突记录：无撞号；
-唯一口径变更是 R226 的「阅读器右下使用引导」被 R284 取代，已在 L1/L3 标注。
-
-## R285 · Buddy 头顶滚动复习气泡（2026-11-06）
-
-**对 R285 的回应**：用户要「AI buddy 头顶定时播放一段话，内容是最近划词的单词详情」。两轮只读核查后先纠正两个事实再动手：用户点名的「单词学习表」确实存在（`vocabulary_notebook` / `vocabulary_study_history` / `learning_review_schedule` / `learning_answer_log`），但查词历史只写不读、无倒序接口、划词路径不写入，不需要也不该新建表；「点认识算复习」在代码里不成立——`GET /vocabulary/known/{word}` 只把 SRS 调度行异步毕业 `MASTERED`，不写 `learning_answer_log`、不涨 x/20。用户据此拍板：词源改取 SRS 到期队列、认识复用已有端点、只做被动展示。
-
-- **交付**：登录态全站 FAB 头顶一张纯文字词卡，8 秒轮播 20 个到期词（前端洗牌），显示 `word + meaning + contextSentence`；页面不可见 / 窗口不活跃 / 伙伴隐藏 / 快捷气泡 / 抽屉 / 邮件弹层时暂停；气泡自带暂停·继续与收起·展开，状态记本机 localStorage；点「认识」复用 `/ajax/reading-word-mark {unknown:false}`，成功后只从本地轮播移除。**`cps/routes/*` 与 moon-well 零改动、零新增表、零新增端点、零 TTS / 详解 / 评分调用、零计费**。
-- **实现要点**：卡片挂 `#ai-companion-root` 而非 `fab-wrap`，fixed 按 FAB rect 定位（`is-left` / `is-below` 自适应），避开 hover 快捷气泡与拖拽命中区；所有服务端字段 `textContent`；解包与 CSRF 委托 `MBApi`（R177 单点）。
-- **交叉审查**：独立 Agent 视角发现并修复 6 处——标记请求跨 8s tick 会删错词（`markedIndex` + `inFlight` 暂停）、bfcache 返回轮播停摆（`pageshow` 重建 timer）、EPUB iframe 焦点被 `hasFocus()` 误判为不活跃、拖拽吸附过渡期间定位错位（`transitionend` + 260ms 兜底）、`markError` 跨词残留、移动端触达盒补 44px；测试同步补强到 12 例。
-- **验证**：`node --check` 通过、`pybabel compile -f` 通过；定向 **129 passed**；全量 `1296 passed / 80 errors`，errors 全是干净 worktree 的 pytest tmp 目录 `FileExistsError` 竞态（R144 同类），独立 `--basetemp` 复验三个报错文件 **25 passed**，与本轮改动无关；i18n 13 个 key 中文齐全。**未真机验收**。
-- **文档四问**：L1 `readme/companion.md`、L2 `companion/interface.md` §滚动复习、L3 `companion/features/rolling-review.md`、需求基线 `companion/requirements.md` §6；HLD/LLD/AC/plan 落 `iterations/2026-11-rolling-review/r285-rolling-review/`，`iterations/1.0/plan.md` 补行。
-- **已知前置缺陷**：`readpdf.html` 未引入 jQuery 却 include 面板，`ai_chat.js` 以 `jQuery` 为实参会抛 `ReferenceError`——R285 之前 Buddy 面板在 PDF 阅读器就不可用。本轮不扩范围，AC 单列真机确认项，若属实另立需求。
-
-**台账总结**：`requests.md` 第 285 条本处回填（占号 2026-11-06，`6bbc4738`）；`response.md` 写入前 10 节、本次 11 节，按「写入即检查」把最旧一节 R275 原样搬入 `response-archive/response-R275.md` 并在顶部归档索引登记，窗口回到 10 节。冲突记录：无撞号；R285 与并行会话 R286 的三份台账文件冲突，merge 时按编号顺序合并两节、R275 归档沿用 R286 会话版本，并续搬最旧一节 R276 回 10 节窗口；源码文件无重叠（R286 动 `reader-selection.js` / 阅读器样式，R285 动 `ai_chat.*` / i18n）。worktree `../magicbook-r285-rolling-review` / 分支 `feat/r285-rolling-review` merge 后原样保留待验收，**未 push 上线**（等用户下令）。
-
-## R286 · 生词悬停释义卡：去掉「问号指针」，悬停即出释义（2026-11-06）
-
-**对 R286 的回应**：用户 12:41 截图「magicbook 划词翻译显示问号」，并在四个形态里选定
-「悬停弹 MagicLens 同款气泡」。R284 否决的是**形态**（原生 tooltip / 自绘小卡），
-本轮按参考图重做，并把用户实际看到的「问号」这一层一并处理。
-
-- **「问号」不是文案，是指针**：`.reading-vocabulary-unknown{cursor:help}` 让鼠标一停生词
-  就变成问号指针；而 `span.title` 自 R268 已下线，悬停没有任何释义落点。父页 `reader.css`
-  与注入 iframe 的 `READER_TOOLS_STYLE` 两处同改 `pointer`（R268 的教训：只改一处等于没改）。
-- **卡片形态**：`.reading-vocab-card`（白卡 + 词条 + 释义 + `译/详/🔊/认识/生词/AI/✕` 胶囊），
-  挂父页 body、坐标按 `frameElement` 换算，与划词气泡同一套口径；悬停 140ms 确认后弹出，
-  触屏点一下弹出。关闭路径：✕ / Esc / 翻页 / 点卡外 / 正文 mousedown / 正文滚动 /
-  「标认识」成功后；与划词气泡互斥（开卡收气泡，拖选出译文收卡）。
-- **顺手挖出一个真 bug**：`ReaderSelection.setHost` 只接了 `markVocabulary` /
-  `buildSpeechUtterance`，装配层一直在传的 `getWordRecord` / `applyWordRecord` /
-  `startWholeBookProgressPolling` 被静默丢弃——于是「＋标生词」不画波浪线、「－标认识」
-  不拆线、＋/－ 高亮永不亮，卡片也读不到 `record.gloss`。本轮补接三条通道，
-  并把气泡 ＋/－ 与卡片「认识/生词」收敛到同一个 `markWord()`。
-- **计费边界**：卡片释义取 analyze 回传的词典首义项（零请求零计费）；缺释义时**不**自动
-  发翻译请求（单词未命中词典会走 LLM 计费，悬停不能悄悄扣积分），由用户点「译」显式触发。
-- **验证**：`tests/test_r286_vocab_hover_card.py` 6 例；定向回归 25 passed；阅读器/词汇
-  子集 273 passed（`test_reading_tts_service.py` 的 44 例为 pytest tmpdir 在沙箱里的
-  `FileExistsError`，develop 上同样复现，与本轮无关）；无头 Chrome 加载真实 JS/CSS 冒烟，
-  卡片形态与参考图一致。**未真机**：真实 EPUB 分栏、深色主题对比度、触屏点按待线上验收。
-
-**台账总结**：`requests.md` 第 286 条本处回填；`response.md` 写入前 10 节、本次 11 节，
-按「写入即检查」把最旧一节 R275 原样搬入 `response-archive/response-R275.md` 并在顶部
-归档索引登记，窗口回到 10 节。编号：285 已被「Buddy 头顶滚动复习气泡」占号（并行会话），
-本轮取 286；无撞号、无冲突分支。
-
-## R287 · 划词翻译与生词划线拆成两条独立功能（2026-11-06）
-
-**对 R287 的回应**：R286 上线半小时后用户补全口径——不是修 bug，是纠形：
-
-> 「划词翻译和生词划线是两个功能。生词划线仅自动标识生词即可，若用户打开了生词自动翻译
-> 显示开关，生词后（里）显示词义。划词翻译适用于任何地方，不仅限于生词。未标注生词的单词
-> 也可以。划词如果是英文单词，自动翻译。如果非英文单词，需要点击译字才翻译（避免用户只是
-> 为了选中复制等其他非翻译场景浪费 token）。」
-
-对照代码，R286 有三处不符，本轮全部改掉：
-
-- **两条功能解耦**：`translateSelection` 去掉 `readingVocabularyEnabled` 依赖——关掉生词功能，
-  划词翻译照常可用（此前被生词开关绑死）。
-- **单词自动、非单词点译**：新增 `openTranslationFor()` 作为唯一入口。单个英文单词打开即请求；
-  非单词只出原文预览 + `译`/`AI`，**一个请求都不发**，点「译」才发。此前任何选区都直接送 LLM，
-  用户框选长段只为复制时也照烧 token。
-- **悬停生词不再另造 UI**：删除 R286 的 `.reading-vocab-card`（DOM/样式/状态/导出 + `epub.js`
-  三处钩子），`bindVocabHover` 140ms 确认后把 span 矩形喂给 `openTranslationFor`——内容就是
-  那一次划词翻译的结果，同一个气泡、同一份自动隐藏与关闭路径。触屏点一下等价于悬停。
-- 保留 R286 的两项附带修复：`cursor:help → pointer`（父页 + 注入 iframe 两处）、`setHost`
-  补接 `getWordRecord`/`applyWordRecord`/`startWholeBookProgressPolling`。
-
-**验证**：`tests/test_r287_selection_vs_vocab.py` 7 例；定向回归 26 passed。无头 Chrome 加载
-真实 JS/CSS 冒烟（`$.ajax` 打桩计数）：悬停生词 1 条 POST 并出译文；选中英文句子 0 条 POST，
-只出 `译`/`AI`；选中中文 0 条 POST；点「译」后 1 条 POST 出结果。**未真机**：触屏点按与真实
-EPUB 分栏定位待线上验收。
-
-**文档**：`reading-vocabulary.md` 重写为「两条独立功能 + 一条链路两种触发 + 历史沿革」，把
-三处过期事实一并修正——① 概述里的「学习记录」（字段 R139 已删）；② 「三端点暂无前端调用方」
-（一直有调用方）；③ §2 里与悬停并存的「点击弹释义 + 上次：书·章节」（2026-09-14 就下线了）。
-L1 `readme/reading.md` 拆成两条用户文案；L2 `reading/interface.md` 同步修正。R286 的 LLD
-与需求基线小节均标注「已被 R287 取代」，不重写正文。
-
-**台账总结**：`requests.md` 第 287 条本处回填；`response.md` 写入前 10 节、本次 11 节，把最旧
-一节 R277 原样搬入 `response-archive/response-R277.md` 并登记索引，窗口回到 10 节
-（R276 早已由并行会话的 R285/R286 merge 轮转归档，本轮复核未重复）。
-
-**补记（14:20，用户当场纠正）**：上文「扩展侧没有 hover」是我的错判，纠正三点——
-① magiclens **R20/R21 本来就实现了「悬浮生词即出划词气泡」**（`highlight.js` 的
-`onMouseMove` → `__magicLensShowWordBubble(word, rect, 'hover')`，200ms 稳定延迟 / 150ms
-离词宽限），② **R24 起支持同源 iframe 内悬浮**（书页正文正是这种 iframe，矩形按 `frameElement`
-叠加到顶层视口），③ 命中范围与内置一致，只对**已高亮（生词）**的 `nodeRaws` 生效。
-所以「扩展接管高亮 → 内置不画线 → 悬停没人管」这个担心不成立：接管期间悬停也归扩展，
-用户那句「两者功能一致，留一个」正是现状——同一页面任何时候只有一个气泡属主。
-改动仅文档：修正 R287 LLD 的错句、在 `reading-vocabulary.md` 的历史沿革里记下扩展侧悬停的
-版本坐标（R20/R21、R24、R37、R57），免得下次又把「扩展没悬停」当成待办重新实现一遍。
-
-**补记（14:25，口径落定）**：扩展接管高亮时「生词行内释义」开关不生效——用户判定为**不重要、
-默认也不启用**，只把结论写进文档，不改代码、不给扩展加浮层、也不在正文里插 span（那会扰乱
-扩展的 token 区间）。已记入 L1 `readme/reading.md`、L3 `reading-vocabulary.md` §2.1 与概述表、
-需求基线 §R287 第 5 条，作为**已知限制**（不是待办）。
-
----
 
 ## 2026-11-07 · R288 新增 dev 测试环境（dev-magicbook）与双环境发版流程
 
@@ -501,3 +345,65 @@ merge 回主检出时为准（不足归档阈值）。
 **台账总结**：`requests.md` 第 294 条由 `claim.sh` 占号即 push（`9426ee99`）；response.md
 写入本节未超窗口。冲突记录：无撞号。另有工作区预存未跟踪杂项文件（剪贴板使用说明.txt）
 非本条产物，未纳入提交。
+
+## R295 · /oidc/callback 失败兜底：不再 500，回登录页（2026-11-27）
+
+**对 R295 的回应**：用户报「登录回跳后 500，不是 100% 复现」。查证结果是回调没有异常兜底——任何一次不干净的回跳都会变成 500 白页。
+
+- **复现（线上直测）**：`/oidc/callback?code=fake&state=fake`（不带 cookie / 带 cookie 各一次）、`?code=&state=`、`?error=access_denied` 四组全部 500。
+- **根因**：`authorize_access_token()` 抛 `OAuthError` / `RequestException` 时无人接管。触发条件天然偶发：回跳链接在别的浏览器/App 内嵌 webview 打开（带不上 session cookie）、两个标签页同时登录覆盖 state、授权码 60 秒过期或被复用、Authentik 回 `?error=`、token 端点抖动。
+- **修复**：`callback()` 拆 `_finish_callback()`，外层分类兜底（`OAuthError` → warning 带 error/description/state_present；其他 → exception），统一 flash 并 302 回登录页；`userinfo` 为空补护栏。
+- **验证**：新增 6 例（含日志口径断言）；OIDC 相关回归 69 passed。
+- **顺带发现（非本 R）**：`home.haoshenqi.top` AAAA → `240e:391:e2c:bc90::8ec`（NAS 自身，返回 fnOS 自签名证书），本机 Python `requests` 走 IPv6 直接 SSLError；线上 OIDC 实际用 `account.haoshenqi.top`（阿里云 116.62.200.90，Let's Encrypt，无 AAAA），故入口正常，但 home.* 的 IPv6 记录建议人工清掉。
+
+## R296 · 阅读与音频播放快捷键：空格播放暂停、Esc 退出弹框（2026-12-01）
+
+**对 R296 的回应**：已为阅读与音频页面补齐键盘快捷键，开发完成待用户在 dev 环境验收。
+
+- **播放**：空格覆盖整本连播/TED 原声、单段朗读、划词发音、新概念课级音频、独立 MP3 与可见原生媒体；EPUB 正文 iframe 内同样生效。优先复用阅读器状态机和既有播放按钮，不直接改内部队列状态；单段 AI 音频加载中不另起整本连播。
+- **弹框**：Esc 关闭阅读器/漫画设置、AI 抽屉、邮件弹层和允许键盘退出的 Bootstrap 模态；划词气泡、菜单与批注维持原分层逻辑，每次只退出一层。
+- **输入保护**：输入/编辑、按钮/链接、IME、长按及 Ctrl/Meta/Alt 组合键不接管；弹框打开时不播放背景音频，无播放器时保留空格滚屏。
+- **验证**：`node --check` 通过；真实 Chrome 覆盖空格播放/暂停、EPUB iframe、NCE、MP3、设置/AI/邮件/Bootstrap Esc、输入与组合键保护；定向回归 **49 passed**。路由扫描 466 行、家族集成守卫三向对账 **0 缺口**。无路由、接口或数据迁移；按开发态未跑全量测试、未做 dev 真机验收。
+- **文档四问**：L1 `readme/reading.md`、L3 `reading/features/keyboard-shortcuts.md`、需求基线变更记录与迭代 LLD/AC 已更新；L2 无接口变化。
+
+**台账总结**：`requests.md` R296 已回填为开发完成待验收；`response.md` 写入后 11 节，按十条窗口把最旧 R285 原样搬入 `response-archive/response-R285.md` 并登记索引。无撞号、无跨需求冲突。
+
+
+## R297 · 审计能力接入：登录/登出/下载/删书/配置与用户管理审计（2026-12-07）
+
+**对 R297 的回应**：magicbook 此前只有业务日志，回答不了「哪个用户下载/删了哪本书、哪个管理员改了配置」。
+
+- **落库**：新增 `ub.AuditEvent` 映射 `audit_event` 表（只追加），`add_missing_tables()` 负责老库补建；字段与 ops 契约一致（`event_id/occurred_at/service/actor_*/action/target_*/result/reason/trace_id/client_ip/user_agent/detail`）。
+- **会话隔离（本轮修复）**：最初复用业务 `scoped_session`，审计 commit 会把调用点未完成的业务事务提前提交、rollback 又会把业务写入一起回滚。改为独立 engine + `audit_session`（`busy_timeout=60`），`dispose()` 一并释放；`audit.py` 走 `ub.audit_session or ub.session`。
+- **覆盖动作**：`web.py` 登录成功（password / ldap / ldap_fallback）与失败、登出；`oidc.py` OIDC 登录成功；`helper.py` 下载（web/OPDS/Kobo 汇聚点）；`editbooks.py` 删书；`admin.py` 配置更新（只记键名，不记值）与用户新增/修改/删除。
+- **顺序修正（本轮修复）**：删书审计原先写在 `book.delete` 之后、`calibredb.session.commit()` 之前，删除失败时审计已有「成功」记录；两处统一移到 commit 之后。
+- **主体**：只认 Flask 会话 `current_user`；未登录/无请求上下文记 `anonymous` 或 `system`，不读 `X-User` 之类请求头。
+- **验证**：`tests/test_audit_events.py` 5/5（登录成功/失败、下载、删书、配置脱敏、写失败不阻断）；全量 `pytest tests/` 1415 passed, 1 skipped。
+- **文档四问**：L1 无变化（无审计查询界面）；L2 无接口变化；L3 新增 `docs/product/admin/features/audit.md`；本次实现见 R297 LLD。
+- **状态**：已部署 dev 待验收；当前只落本地 SQLite，ES 汇聚待接。
+- **dev 部署与实测（2026-12-07）**：push `develop` → `build END OK (11109bfb)`，`magicbook-dev` 容器重建后 healthy。用 `mbtester1030` 走真实 OIDC 登录（`dev-magicbook.haoshenqi.top` → Authentik → 回跳 `/home`），`audit_event` 落库 1 条：`action=user.login`、`result=success`、`actor_type=user`、`actor_id=12`、`actor_name=mbtester1030`、`client_ip=125.119.45.184`、`detail={"source":"oidc"}`，`event_id` 为 UUID。表结构与契约逐字段一致（16 列）。
+- **说明**：dev 已启用 Authentik OIDC，本地密码登录被禁用（`POST /login` 302 到 OIDC），因此以 OIDC 登录作为写入证据；`user.login_failed` 分支由单测覆盖，dev 未做失败登录实测。
+
+**台账总结**：`requests.md` R297 回填；`response.md` 写入后 9 节，未触发归档。冲突记录：无。
+
+## R298 · 系列封面任务时区比较崩溃（2026-12-09）
+
+**对 R298 的回应**：已修复系列封面定时任务的 aware/naive datetime 比较异常。
+
+- **根因**：Calibre `book.last_modified` 为 aware UTC，`app.db.thumbnail.generated_at`
+  为 naive UTC；单本封面路径已归一，系列封面路径直接比较。
+- **修复**：`cps/tasks/thumbnail.py` 新增 `_as_utc` / `_is_newer`，单本与系列两条路径
+  统一按 UTC 比较；不迁移数据、不改任务配置。
+- **验证**：新增 `tests/test_thumbnail_r298.py` 3 例；`test_thumbnail_r298.py` +
+  `test_auth_reader_covers_r225.py` 共 12 passed。
+- **文档四问**：L1 无变化（恢复既有能力）；L2 无接口变化；L3 新增
+  `docs/product/library/features/cover-thumbnails.md`；LLD/AC 落
+  `docs/project/iterations/2026-12-maintenance/r298-series-thumbnail-tz/`。
+- **dev 部署与实测（2026-12-09）**：push `develop` → `build END OK (73c65b48)`，
+  `magicbook-dev` healthy，镜像 label `house.build-sha=73c65b48…` 与运行态一致。
+  在 dev 容器内用部署后的代码遍历 11 个系列、230 次
+  `book.last_modified` × `thumbnail.generated_at` 比较：原始 `>` 比较会抛
+  `TypeError` 14 次，`_is_newer` 全部正常返回（4 个系列缩略图的 `generated_at`
+  读回为 naive）。
+- **状态**：已部署 dev 待验收；生产仍为旧镜像，发版后次日 04:00 任务可复核
+  `offset-naive` 日志不再出现。

@@ -449,6 +449,8 @@ var reader;
         var content = view && view.contents;
         if (content && content.document) {
             RS.bindFrame(content);
+            // R296：正文键盘事件不冒泡到主文档，空格与 Esc 需在 iframe 内接收。
+            if (window.MBShortcuts) window.MBShortcuts.bindFrame(content.document);
             RTTS.injectParagraphTools(content);
             // R172 TED 原声伴听：段落点击切播（跳到该段原声位置）
             if (RT.isActive()) {

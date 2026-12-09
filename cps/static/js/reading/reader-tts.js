@@ -224,6 +224,8 @@
 
     function speakWithAi(btn, text) {
         var seq = ++ttsRequestSeq;
+        // R296：加载中也算单段播放会话，空格不能误启动整本连播。
+        activeTts = {loading: true, btn: btn};
         btn.classList.add('is-loading');
         fetch(calibre.readingTtsUrl, {
             method: 'POST',
@@ -830,6 +832,24 @@
         if (reachedEnd) readerToast(mbT('Reached the end of the book'));
     }
 
+    function togglePlayback() {
+        if (!activeTts) return false;
+        if (activeTts.audio) {
+            if (activeTts.audio.paused) {
+                activeTts.audio.play().catch(function () {
+                    stopTts();
+                    readerToast(mbT('Audio playback failed'));
+                });
+            } else {
+                activeTts.audio.pause();
+            }
+        } else if (activeTts.utterance && window.speechSynthesis) {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            else window.speechSynthesis.pause();
+        }
+        return true;
+    }
+
 
 
     window.ReaderTts = {
@@ -845,6 +865,7 @@
         buildSpeechUtterance: buildSpeechUtterance,
         ttsButtonsRender: ttsButtonsRender,
         applyTtsSpeedToActive: applyTtsSpeedToActive,
+        togglePlayback: togglePlayback,
         followPageInSection: followPageInSection,
         bookPlayerToggle: bookPlayerToggle,
         bookPlayerStop: bookPlayerStop,

@@ -13,6 +13,7 @@
 - **整页 / 整本翻译**：当前页从第一段起按序逐段翻译并逐段显示，等待期间顶栏「译」轻微闪烁；整本书翻译在书库发起，阅读器顶栏「更多」菜单也保留整本翻译入口（R263 修订：与书签一起收纳，不再占顶栏）。
 - **使用引导（R284）**：阅读器页面不再放任何引导按钮；想重看导览请从主站右上角「帮助 → 使用引导」进入，导览可续到阅读器段。
 - **新概念课级音频**：新概念英语书配套课级音频播放页（课文原文 + 音频同步）。
+- **键盘快捷键**：空格播放/暂停整本朗读、单段朗读、课级音频与 MP3，EPUB 正文内同样可用；Esc 关闭设置弹框、AI 抽屉与邮件等浮层，多层浮层每次退出一层。输入框、编辑区、按钮和中文输入法组合期间不接管空格；没有播放器时仍可正常滚屏。
 - **阅读主题**：浅色/深色/羊皮纸/琥珀/纯黑 5 个内置主题保存在账号里，换设备打开阅读器自动跟随；自定义颜色只留在本机，不同步。主题在「账号 → 阅读与词汇」`/reading/settings` 设置。
 
 ## 谁在用
@@ -23,4 +24,5 @@
 
 - L2 接口说明：[reading/interface.md](../reading/interface.md)（代理端点映射；后端契约权威在 moon-well）
 - L3 实现说明：[阅读主题账号同步](../reading/features/reader-theme-sync.md)
+- L3 实现说明：[阅读与音频播放快捷键](../reading/features/keyboard-shortcuts.md)
 - 历史设计（`docs/project/_legacy/feat/`）：[词汇测试前端与代理](../../project/_legacy/feat/vocab-size-test/design/vocab-size-test-lld.md) · [引导导览](../../project/_legacy/feat/onboarding-tour/design/onboarding-tour.md) · [课级音频](../../project/_legacy/feat/nce-audio/design/lld.md) · [语言切换](../../project/_legacy/feat/language-i18n/design/language-i18n.md) · [整本连播](../../project/_legacy/feat/whole-book-listening/design/whole-book-listening-design.md)

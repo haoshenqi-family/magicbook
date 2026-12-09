@@ -64,6 +64,19 @@ def get_best_fit(width, height, image_width, image_height):
     return {'width': resize_width, 'height': resize_height}
 
 
+def _as_utc(value):
+    """Calibre 的 last_modified 读回是 aware UTC，而 app.db 的 DATETIME 读回是 naive UTC。"""
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
+def _is_newer(value, reference):
+    return _as_utc(value) > _as_utc(reference)
+
+
 class TaskGenerateCoverThumbnails(CalibreTask):
     def __init__(self, book_id=-1, task_message=''):
         super(TaskGenerateCoverThumbnails, self).__init__(task_message)
@@ -141,7 +154,7 @@ class TaskGenerateCoverThumbnails(CalibreTask):
 
         # Replace outdated or missing thumbnails
         for thumbnail in book_cover_thumbnails:
-            if book.last_modified.replace(tzinfo=None) > thumbnail.generated_at:
+            if _is_newer(book.last_modified, thumbnail.generated_at):
                 generated += 1
                 self.update_book_cover_thumbnail(book, thumbnail)
 
@@ -278,7 +291,7 @@ class TaskGenerateSeriesThumbnails(CalibreTask):
 
                     # Replace outdated or missing thumbnails
                     for thumbnail in series_thumbnails:
-                        if any(book.last_modified > thumbnail.generated_at for book in series_books):
+                        if any(_is_newer(book.last_modified, thumbnail.generated_at) for book in series_books):
                             generated += 1
                             self.update_series_thumbnail(series_books, thumbnail)
 
