@@ -1,6 +1,6 @@
 # R298 · 系列封面定时任务 offset-naive/offset-aware 崩溃
 
-状态：**开发中（2026-12-09）**
+状态：**已部署 dev 待验收（2026-12-09）**
 性质：缺陷，挂靠计划任务 M12 / 封面缩略图；无接口或数据迁移
 
 ## 1. 现象
@@ -39,3 +39,9 @@ TypeError: can't compare offset-naive and offset-aware datetimes
 
 - 新增 `tests/test_thumbnail_r298.py` 3 例：aware book vs naive thumbnail 不抛错；新书触发刷新；naive 值按 UTC 解释。
 - 定向回归：`tests/test_thumbnail_r298.py` + `tests/test_auth_reader_covers_r225.py` 共 12 passed。
+- dev 部署：push `develop` → `build END OK (73c65b48)`，`magicbook-dev` healthy，
+  镜像 label `house.build-sha=73c65b48…` 与运行态一致。
+- dev 真库核对：在容器内用部署后的代码遍历 11 个系列、230 次
+  `book.last_modified` × `thumbnail.generated_at` 比较；原始 `>` 比较会抛
+  `TypeError` 14 次，`_is_newer` 全部正常返回，确认修复覆盖真实数据中的
+  naive/aware 混用（4 个系列缩略图 `generated_at` 为 naive）。

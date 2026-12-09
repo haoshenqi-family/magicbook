@@ -595,4 +595,6 @@
      - 验证：新增 `tests/test_thumbnail_r298.py` 3 例；与封面/认证相关定向回归 12 passed。
      - 文档：L3 `docs/product/library/features/cover-thumbnails.md`；LLD/AC
        `docs/project/iterations/2026-12-maintenance/r298-series-thumbnail-tz/`；需求基线 R298。
-     - 状态：**开发完成待验收**（分支 `fix/r298-series-thumbnail-tz`，dev 部署待 push 后确认）。
+     - dev 实测：`build END OK (73c65b48)`、`magicbook-dev` healthy；容器内遍历 11 个系列、
+       230 次时间比较，原始比较会抛 `TypeError` 14 次，`_is_newer` 全部通过。
+     - 状态：**已部署 dev 待验收**（分支 `fix/r298-series-thumbnail-tz`，commit `73c65b48`）。

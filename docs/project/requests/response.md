@@ -399,4 +399,11 @@ merge 回主检出时为准（不足归档阈值）。
 - **文档四问**：L1 无变化（恢复既有能力）；L2 无接口变化；L3 新增
   `docs/product/library/features/cover-thumbnails.md`；LLD/AC 落
   `docs/project/iterations/2026-12-maintenance/r298-series-thumbnail-tz/`。
-- **状态**：开发完成待验收，push `develop` 后看 dev 04:00 任务次日不再报错。
+- **dev 部署与实测（2026-12-09）**：push `develop` → `build END OK (73c65b48)`，
+  `magicbook-dev` healthy，镜像 label `house.build-sha=73c65b48…` 与运行态一致。
+  在 dev 容器内用部署后的代码遍历 11 个系列、230 次
+  `book.last_modified` × `thumbnail.generated_at` 比较：原始 `>` 比较会抛
+  `TypeError` 14 次，`_is_newer` 全部正常返回（4 个系列缩略图的 `generated_at`
+  读回为 naive）。
+- **状态**：已部署 dev 待验收；生产仍为旧镜像，发版后次日 04:00 任务可复核
+  `offset-naive` 日志不再出现。
