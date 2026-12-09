@@ -584,4 +584,15 @@
 
 297. **审计能力接入：登录/登出/下载/删书/配置与用户管理审计**（占号 2026-12-07；**已部署 dev 待验收**）：新增 `cps/audit.py` 与 `ub.AuditEvent`（`audit_event` 表，只追加），审计用独立 engine/session（60s `busy_timeout`），避免复用业务 `scoped_session` 造成事务中途 commit/rollback。覆盖登录成功（password / ldap / ldap_fallback）、登录失败、登出、OIDC 登录成功、下载（web/OPDS/Kobo 汇聚点）、删书、配置更新（只记键名）与用户增改删。actor 只取 Flask 会话 `current_user`，不信任请求头；写失败只 ERROR。删书审计移到 `calibredb.session.commit()` 之后，避免「审计说有、库里没有」。门禁：`tests/test_audit_events.py` 5/5。LLD：`docs/project/iterations/2026-12-audit/r297-audit/lld.md`；L3：`docs/product/admin/features/audit.md`。
 
-298. **修复系列封面任务 offset-naive/offset-aware 时区比较崩溃**（占号 2026-12-09，待回填）
+298. **修复系列封面任务 offset-naive/offset-aware 时区比较崩溃**（占号 2026-12-09；开发完成待验收）
+     - 现象：线上 `generate book covers` 计划任务自 2026-11-09 起每天 04:00 报
+       `TypeError: can't compare offset-naive and offset-aware datetimes`，堆栈在
+       `cps/tasks/thumbnail.py:281` 系列封面比较；单本封面正常。
+     - 根因：Calibre `book.last_modified` 读回 aware UTC，`app.db.thumbnail.generated_at`
+       读回 naive UTC；单本路径 `thumbnail.py:144` 已做归一，系列路径漏了。
+     - 修法：新增 `_as_utc` / `_is_newer`，单本与系列两条封面路径统一按 UTC 比较；
+       不改表结构、不迁移数据、不改任务配置。
+     - 验证：新增 `tests/test_thumbnail_r298.py` 3 例；与封面/认证相关定向回归 12 passed。
+     - 文档：L3 `docs/product/library/features/cover-thumbnails.md`；LLD/AC
+       `docs/project/iterations/2026-12-maintenance/r298-series-thumbnail-tz/`；需求基线 R298。
+     - 状态：**开发完成待验收**（分支 `fix/r298-series-thumbnail-tz`，dev 部署待 push 后确认）。

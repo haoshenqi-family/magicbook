@@ -181,3 +181,10 @@
 - **非目标**：不重做搜索能力（搜索页、筛选、排序不动）；不把上传改成独立页面；不改统一账号中心 SSO 行为。
 - **取代关系**：R251 条目中「管理 M1–M13」的页数被本条扩为 M1–M14（新增 M8 任务列表，其余顺延）；R212 的「顶栏语言入口」与 R257 方案六的「语言菜单折叠」被本条取代（语言整体迁入账号域）。
 - **验收**：书库域有 `#query`/`#form-upload`；`/me`、`/learning`、`/admin/*` 均无；登录用户顶栏无 `#top_tasks`/`#top_language`/`#logout`，只有 `#top_mb_settings`；`/me` 有 `#me-language` 与 `#me-logout`；`/tasks` 属管理域且管理员 L2 有 `#admin-tasks`，非管理员看不到管理链接。
+
+### R298 系列封面定时任务时区比较修复
+
+- **来源**：2026-12-09 排查线上错误日志，发现 `generate book covers` 计划任务自 2026-11-09 起每天 04:00 抛 `TypeError: can't compare offset-naive and offset-aware datetimes`。
+- **应该长什么样**：系列封面任务能正常判断「书是否比缩略图新」；混合 aware/naive UTC 输入时不崩溃；单本封面与系列封面使用同一时间比较口径。
+- **约束**：不改缩略图表结构、不迁移存量数据、不改计划任务配置；仅修复实现缺陷。
+- **验收**：`TaskGenerateSeriesThumbnails` 不再在首个已有系列缩略图处整体退出；书更新时间晚于缩略图时刷新、早于时不刷新；单本封面路径行为不变。

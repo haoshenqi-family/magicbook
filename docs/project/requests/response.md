@@ -385,3 +385,18 @@ merge 回主检出时为准（不足归档阈值）。
 - **说明**：dev 已启用 Authentik OIDC，本地密码登录被禁用（`POST /login` 302 到 OIDC），因此以 OIDC 登录作为写入证据；`user.login_failed` 分支由单测覆盖，dev 未做失败登录实测。
 
 **台账总结**：`requests.md` R297 回填；`response.md` 写入后 9 节，未触发归档。冲突记录：无。
+
+## R298 · 系列封面任务时区比较崩溃（2026-12-09）
+
+**对 R298 的回应**：已修复系列封面定时任务的 aware/naive datetime 比较异常。
+
+- **根因**：Calibre `book.last_modified` 为 aware UTC，`app.db.thumbnail.generated_at`
+  为 naive UTC；单本封面路径已归一，系列封面路径直接比较。
+- **修复**：`cps/tasks/thumbnail.py` 新增 `_as_utc` / `_is_newer`，单本与系列两条路径
+  统一按 UTC 比较；不迁移数据、不改任务配置。
+- **验证**：新增 `tests/test_thumbnail_r298.py` 3 例；`test_thumbnail_r298.py` +
+  `test_auth_reader_covers_r225.py` 共 12 passed。
+- **文档四问**：L1 无变化（恢复既有能力）；L2 无接口变化；L3 新增
+  `docs/product/library/features/cover-thumbnails.md`；LLD/AC 落
+  `docs/project/iterations/2026-12-maintenance/r298-series-thumbnail-tz/`。
+- **状态**：开发完成待验收，push `develop` 后看 dev 04:00 任务次日不再报错。
