@@ -1,7 +1,7 @@
 # AC — R215 阅读器与 AI 伴读面板
 
 > 状态：**已上线待验收**（2026-10-23；2026-11-01 验收修订：AI 面板头部操作改为纯图标）
-> 关联：[hld.md](../hld.md) · [lld.md](../lld.md) · PJM [MB-14](https://haoshenqi.pingcode.com/pjm/workitems/SE5FkqOT) · Ship MAGICBOOK-222
+> 关联：[hld.md](../hld.md) · [lld.md](../lld.md) · 历史外部编号 MB-14 / MAGICBOOK-222
 > 回归视口：桌面 1440×900 · 移动 390×844（对应 QA 报告 §五/§八截图重拍对比）
 > 拍板口径见 HLD §4；本文件只写「怎么算过」。
 

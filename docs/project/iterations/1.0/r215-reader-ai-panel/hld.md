@@ -1,7 +1,7 @@
 # HLD — R215 阅读器与 AI 伴读面板：控件可见性、面板停靠、状态反馈、翻译重排
 
 > 状态：**已上线待验收**（2026-10-23 三轮拍板；2026-11-01 验收修订：AI 面板头部操作改为纯图标）
-> 迭代：1.0 · PJM 工作项 [MB-14](https://haoshenqi.pingcode.com/pjm/workitems/SE5FkqOT)（用户故事）· Ship 需求 MAGICBOOK-222
+> 迭代：1.0 · 历史外部编号 MB-14（用户故事）· 历史外部编号 MAGICBOOK-222
 > 来源：首访体验 QA 报告 §五、§八（`docs/project/qa/2026-10-23/2026-10-23-qa-report.md`，截图 `b1-reader.png` `c2-translate.png` `c3-ai-panel.png` `d1-ai-15s.png` `f2-mobile-reader.png`）
 > 关联：R203（译文段落别名修复，已 merge）· R206（伙伴 FAB，已上线）· R211（自助注册超管，已上线；QA 看到「整本译」是它的副作用）· R214（书籍详情，开发中，与本条无同文件重叠）· R216（引导收敛，将重做 `onboarding.js`，本条只避让不改语义）
 

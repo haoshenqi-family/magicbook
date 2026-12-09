@@ -1,7 +1,7 @@
 # HLD — R240 核心异步任务体系
 
 > 状态：**设计（待用户确认）**（2026-10-28）
-> 关联：Ship [MB-231 / idea c9HjwIa2](https://haoshenqi.pingcode.com/ship/ideas/c9HjwIa2) · 迭代 `1.0` · 单仓 magicbook。
+> 关联：历史外部编号 MB-231 / c9HjwIa2 · 迭代 `1.0` · 单仓 magicbook。
 > 本轮范围：**仅设计、写文档；不实现代码、不建表、不改部署、不处理 moon-well。**
 
 ## 1. 用户诉求与结论

@@ -1,7 +1,7 @@
 # LLD — R211 [缺陷] OIDC 自助注册默认授予管理员权限
 
 > 状态：开发中（2026-10-23 本轮交付，待真机验收；同日按用户口径「默认都是普通用户，管理员由我手动赋予」定稿——原邮箱白名单方案已撤除）
-> 迭代：1.0 · PJM 工作项 [MB-10](https://haoshenqi.pingcode.com/pjm/workitems/ldCa0y89)（缺陷，原编号 MAGICBOOK-10）· Ship 关联需求 MAGICBOOK-218
+> 迭代：1.0 · 历史外部编号 MB-10（缺陷，原编号 MAGICBOOK-10）· 关联需求 MAGICBOOK-218
 > 来源：首访体验报告 §二 `docs/project/qa/2026-10-23/2026-10-23-qa-report.md`（截图 `e7-admin.png`）
 
 ## 1. 问题与根因

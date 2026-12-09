@@ -18,7 +18,7 @@
 
 ## 🔀 Git Worktree 使用规范（2026-10-10 增补；2026-10-23 ops R158 修订命名并增补同编号互斥；2026-11-14 ops R187 重构为「主检出优先、merge 即清」；家族统一口径见 ../ops/AGENTS.md「Git Worktree 开发纪律」）
 
-> **模式：主检出为默认开发位，worktree 只服务并行与干净复跑，merge 即清**。验收状态由 PingCode idea（`In progress`=待验收）承载；验收发生在 dev 环境 / 真机，本地目录在 merge 后已无用途。
+> **模式：主检出为默认开发位，worktree 只服务并行与干净复跑，merge 即清**。验收状态由台账条目 / `iterations/<ITER>/plan.md` 行首状态（`In progress`=待验收）承载；验收发生在 dev 环境 / 真机，本地目录在 merge 后已无用途。
 
 - **开发位选择**：主检出空闲（在 `develop`、工作区干净）→ 直接 `git switch -c <type>/r<编号>-<slug> origin/develop` 开发（**默认路径**）；主检出被占（脏 / 停在他人任务分支）→ 第二会话建 worktree；需要干净复跑全量门禁 → detached 临时树跑完即删。纯问答、排查、文档微改在 `develop` 上直接做。
 - **基线纪律**：无论哪个开发位，分支一律从 `origin/develop` 最新点切出（先 `git fetch origin`），不基于本地陈旧基线（moon-well R143 教训：旧基线开工被远端 29 提交甩开，整轮重做——问题是基线，不是主检出）。
@@ -34,7 +34,7 @@
   git branch -d <type>/r<编号>-<slug>    # 只用 -d；主检出开发则 merge 后切回 develop
   ```
   **禁止 `branch -D`**（会吞掉未合并提交，属破坏性操作，必须先经用户确认）；worktree 内有未提交残留导致 remove 被拒时，先向用户出示 diff 再处置，不得静默丢弃。验收否决不依赖原树：`git revert -m 1 <merge-commit>`，或 `git switch -c <新分支> <merge-commit>` 找回原始提交续作——历史里都有。
-- **验收状态载体**：idea 停在 `In progress` 即待验收，不再登记驻留 worktree；验收通过 → `Completed`。
+- **验收状态载体**：台账条目与 `plan.md` 行首停在 `In progress` 即待验收，不再登记驻留 worktree；验收通过 → `Completed`。
 - **长任务例外**：跨多会话、未到 merge 点的任务可驻留 worktree 或保留主检出任务分支，须登记分支名、日期与原因；任务关闭时按闸门收尾。
 - **收尾失败留台账**：任务中止、冲突未解等无法完成闸门时，必须在 response.md 记录位置、分支名与原因，禁止静默滞留。
 - **本仓适配**：
@@ -114,7 +114,7 @@
 | `docs/project/` | ▶ **动态 · 项目 / 迭代**文档根：记录这次、最近改了什么 |
 | `docs/project/requests/` | 需求台账：`requests.md` / `response.md` + `requests-archive/` / `response-archive/` |
 | `docs/project/tasks/` | 任务看板（原 `docs/tasks/` 并入）。完成后标记 `Done`（**严禁删除**）；指派任务须明确到 Agent 并复核反馈 |
-| `docs/project/iterations/<ITER>/plan.md` | 本次迭代计划（对应 PingCode 迭代 / 版本） |
+| `docs/project/iterations/<ITER>/plan.md` | 本次迭代计划（目标 / 工作项清单 / 版本） |
 | `docs/project/iterations/<ITER>/<工作项>/lld.md` | **LLD：这次怎么实现**（头部必须有 `状态` 行：设计 / 开发中 / 已上线） |
 | `docs/project/iterations/<ITER>/<工作项>/hls/raw/` | 原始 HLS（**只读**，禁止修改） |
 | `docs/project/iterations/<ITER>/<工作项>/hls/md/` | 标准化 Markdown 版 HLS；缺失时用 `docx2md` 转换后放入并向用户确认 |

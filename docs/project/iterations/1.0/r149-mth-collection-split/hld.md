@@ -1,7 +1,7 @@
 # HLD — R149 神奇树屋合集拆分（收尾）
 
 > 状态：设计（收尾清单草案 v1，2026-10-18，待用户拍板合集处置后执行）
-> 关联：Ship [MAGICBOOK-163 / idea mPh6cT4k](https://haoshenqi.pingcode.com/ship/ideas/mPh6cT4k) · PJM 工作项 MAGICBOOK-5 · 同系列 R148（走下载，本条走合集拆分）。
+> 关联：历史外部编号 MAGICBOOK-163 / mPh6cT4k · 历史工作项 MAGICBOOK-5 · 同系列 R148（走下载，本条走合集拆分）。
 
 ## 1. 定性与现状
 

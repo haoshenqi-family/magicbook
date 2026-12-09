@@ -1,7 +1,7 @@
 # LLD — R261 Jinshu 借鉴三件套（阅读器行内 gloss / Book Fit 话术 / 复习小件）
 
 > 状态：已开发待验收（2026-11-01）
-> 对应需求：PingCode [MB-238](https://haoshenqi.pingcode.com/ship/products/MAGICBOOK/)；moon-well 侧编号 R236（gloss 数据源 / repeatedUnknownCount / learning_plan_settings 两列），两仓 LLD 互链
+> 对应需求：历史外部编号 MB-238；moon-well 侧编号 R236（gloss 数据源 / repeatedUnknownCount / learning_plan_settings 两列），两仓 LLD 互链
 > 背景：竞品 Jinshu（built4.fun 分级 EPUB 阅读器）调研结论三项落地、两项不做（纠错上报=AI 伴读覆盖、墨水屏=无场景，决策记入 requirements 基线）。
 
 ## 1. A：阅读器行内小字释义（Word Wise 式，可选功能默认关）

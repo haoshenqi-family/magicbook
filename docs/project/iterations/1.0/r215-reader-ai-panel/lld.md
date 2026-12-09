@@ -2,7 +2,7 @@
 
 > 状态：**已上线待验收**（2026-11-01 验收修订：AI 面板头部操作改为纯图标）
 > 对应 HLD：[`hld.md`](./hld.md) · 验收：[`ac/acceptance.md`](./ac/acceptance.md)
-> 迭代 1.0 · PJM MB-14 · Ship MAGICBOOK-222
+> 迭代 1.0 · 历史外部编号 MB-14 / MAGICBOOK-222
 > 实现范围：EPUB 阅读器（`read.html`）为主；AI 面板改动对 `readpdf.html` / `readtxt.html` 生效，但桌面「推挤正文」的布局契约只在 EPUB 生效（其它阅读器保持覆盖，见 §4.6）。
 
 ## 1. 文件清单
