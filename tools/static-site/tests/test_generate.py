@@ -75,6 +75,25 @@ def test_series_page_links_are_relative_to_posts_directory():
     page = StaticSiteBuilder.render_series("课程", [post])
     assert 'href="lesson-1-' in page
     assert "1 讲 · 每讲保留原文与音频入口" in page
+    assert '<link rel="stylesheet" href="../assets/site.css">' in page
+    assert '<body class="series">' in page
+
+
+def test_post_page_assets_resolve_from_posts_directory():
+    post = Post(
+        name="category-course-1", title="第一课", slug="lesson-1", permalink="/?p=x",
+        publish_time="2026-01-02T03:04:05Z", modify_time="2026-01-03T00:00:00Z",
+        series_name="category-course", series_title="课程", audio_url="https://audio/x.mp3",
+        content="# 第一课",
+    )
+    builder = StaticSiteBuilder.__new__(StaticSiteBuilder)
+    builder.site_url = "https://dedao.example"
+    builder.client = type("Client", (), {"base_url": "https://halo.example"})()
+    page = builder.render_post(post, [post])
+    assert '<link rel="stylesheet" href="../assets/site.css">' in page
+    assert '<a class="brand" href="../">得到课程</a>' in page
+    assert 'src="../assets/audio.js"' in page
+    assert '<body class="post">' in page
 
 
 def test_catalog_order_keeps_numbers_and_sections_ordered():

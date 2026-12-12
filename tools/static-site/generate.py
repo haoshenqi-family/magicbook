@@ -308,7 +308,12 @@ class StaticSiteBuilder:
         return manifest
 
     @staticmethod
-    def _head(title: str, description: str = "", body_class: str = "") -> str:
+    def _head(
+        title: str,
+        description: str = "",
+        body_class: str = "",
+        base_path: str = "./",
+    ) -> str:
         return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -316,12 +321,12 @@ class StaticSiteBuilder:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
-  <link rel="stylesheet" href="{'..' if body_class == 'post' else '.'}/assets/site.css">
+  <link rel="stylesheet" href="{base_path}assets/site.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A7%3C/text%3E%3C/svg%3E">
 </head>
 <body class="{body_class}">
-<header class="site-header"><a class="brand" href="{'..' if body_class == 'post' else '.'}/">得到课程</a>
-<nav><a href="{'..' if body_class == 'post' else '.'}/search.html">搜索</a></nav></header>
+<header class="site-header"><a class="brand" href="{base_path}">得到课程</a>
+<nav><a href="{base_path}search.html">搜索</a></nav></header>
 <main class="{body_class}-main">"""
 
     @staticmethod
@@ -362,7 +367,7 @@ class StaticSiteBuilder:
             f'<time>{html.escape(post.publish_time[:10])}</time></article>'
             for post in posts
         )
-        return f"""{StaticSiteBuilder._head(title, title + "课程目录")}
+        return f"""{StaticSiteBuilder._head(title, title + "课程目录", "series", "../")}
 <section class="hero"><a class="back-link" href="../index.html">返回课程库</a><h1>{html.escape(title)}</h1><p>{len(posts)} 讲 · 每讲保留原文与音频入口</p></section>
 <section><div class="lesson-list">{rows}</div></section>
 {StaticSiteBuilder._foot()}"""
@@ -385,7 +390,7 @@ class StaticSiteBuilder:
         nav.append('<a href="../index.html">目录</a>')
         if following:
             nav.append(f'<a href="../{following.filename}">下一篇</a>')
-        return f"""{self._head(post.title, post.series_title, "post")}
+        return f"""{self._head(post.title, post.series_title, "post", "../")}
 <article><div class="post-meta"><span>{html.escape(post.series_title)}</span><time>{html.escape(post.publish_time[:10])}</time></div>
 <h1>{html.escape(post.title)}</h1>{audio}
 <div class="article-body">{body}</div>
