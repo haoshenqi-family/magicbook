@@ -329,28 +329,28 @@ class StaticSiteBuilder:
         return "</main><footer class=\"site-footer\">由 Halo 公开内容静态生成</footer></body></html>"
 
     def render_index(self, posts: list[Post], series: list[dict]) -> str:
-        cards = []
-        for post in posts[:80]:
-            cards.append(
-                f'<article class="card"><div><span class="series">{html.escape(post.series_title)}</span>'
-                f'<h2><a href="{post.filename}">{html.escape(post.title)}</a></h2></div>'
-                f'<time>{html.escape(post.publish_time[:10])}</time></article>'
-            )
+        cards = "".join(
+            f'<article class="card"><div><span class="series">{html.escape(post.series_title)}</span>'
+            f'<h2><a href="{post.filename}">{html.escape(post.title)}</a></h2></div>'
+            f'<time>{html.escape(post.publish_time[:10])}</time></article>'
+            for post in posts[:8]
+        )
         series_html = "".join(
-            f'<a class="series-pill" href="posts/{urllib.parse.quote("series-" + item["name"] + ".html", safe="")}">'
-            f'{html.escape(item["title"])}<small>{item["count"]}</small></a>'
+            f'<a class="series-card" href="posts/{urllib.parse.quote("series-" + item["name"] + ".html", safe="")}">'
+            f'<span>{html.escape(item["title"])}</span><small>{item["count"]} 讲</small></a>'
             for item in series
         )
         return f"""{self._head("得到课程", "Halo 得到分类的静态阅读与音频站")}
-<section class="hero"><h1>得到课程</h1><p>保留原文与课程音频，可离线浏览。</p></section>
+<section class="hero"><p class="eyebrow">静态阅读室</p><h1>得到课程</h1><p>保留原文与课程音频，可离线浏览。</p></section>
 <section class="series-grid">{series_html}</section>
-<section><h2>最新文章</h2><div class="cards">{''.join(cards)}</div></section>
+<section><div class="section-head"><h2>最新更新</h2><a href="./search.html">搜索全部课程</a></div><div class="cards">{''.join(cards)}</div></section>
 {self._foot()}"""
 
     def render_search(self, posts: list[Post]) -> str:
         index = json.dumps([post.to_card() for post in posts], ensure_ascii=False)
         return f"""{self._head("搜索课程")}
-<section><h1>搜索</h1><label class="search-label"><input id="q" type="search" placeholder="输入标题或系列" autocomplete="off"></label><div id="results" class="cards"></div></section>
+<section class="hero"><h1>搜索课程</h1><p>按标题、系列或日期查找课程内容。</p></section>
+<section><label class="search-label"><input id="q" type="search" placeholder="输入标题或系列" autocomplete="off"></label><div id="results" class="cards"></div></section>
 <script id="search-index" type="application/json">{index}</script>
 <script src="./assets/site.js"></script>
 {self._foot()}"""
@@ -358,14 +358,13 @@ class StaticSiteBuilder:
     @staticmethod
     def render_series(title: str, posts: list[Post]) -> str:
         rows = "".join(
-            f'<article class="card"><div><span class="series">{html.escape(post.title)}</span>'
-            f'<h2><a href="{post.filename.rsplit("/", 1)[-1]}">阅读课程</a></h2></div>'
+            f'<article class="lesson-row"><a class="lesson-title" href="{post.filename.rsplit("/", 1)[-1]}">{html.escape(post.title)}</a>'
             f'<time>{html.escape(post.publish_time[:10])}</time></article>'
             for post in posts
         )
         return f"""{StaticSiteBuilder._head(title, title + "课程目录")}
-<section class="hero"><h1>{html.escape(title)}</h1><p>{len(posts)} 篇课程文章</p></section>
-<section><div class="cards">{rows}</div></section>
+<section class="hero"><a class="back-link" href="../index.html">返回课程库</a><h1>{html.escape(title)}</h1><p>{len(posts)} 讲 · 每讲保留原文与音频入口</p></section>
+<section><div class="lesson-list">{rows}</div></section>
 {StaticSiteBuilder._foot()}"""
 
     def render_post(self, post: Post, posts: list[Post]) -> str:

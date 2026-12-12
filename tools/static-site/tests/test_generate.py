@@ -74,7 +74,7 @@ def test_series_page_links_are_relative_to_posts_directory():
     )
     page = StaticSiteBuilder.render_series("课程", [post])
     assert 'href="lesson-1-' in page
-    assert "1 篇课程文章" in page
+    assert "1 讲 · 每讲保留原文与音频入口" in page
 
 
 def test_catalog_order_keeps_numbers_and_sections_ordered():
