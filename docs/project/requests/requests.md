@@ -598,3 +598,5 @@
      - dev 实测：`build END OK (73c65b48)`、`magicbook-dev` healthy；容器内遍历 11 个系列、
        230 次时间比较，原始比较会抛 `TypeError` 14 次，`_is_newer` 全部通过。
      - 状态：**已部署 dev 待验收**（分支 `fix/r298-series-thumbnail-tz`，commit `73c65b48`）。
+
+299. **得到博客静态站生成器**（占号 2026-12-12，待回填）
