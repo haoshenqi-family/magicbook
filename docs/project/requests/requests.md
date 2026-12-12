@@ -599,9 +599,17 @@
        230 次时间比较，原始比较会抛 `TypeError` 14 次，`_is_newer` 全部通过。
      - 状态：**已部署 dev 待验收**（分支 `fix/r298-series-thumbnail-tz`，commit `73c65b48`）。
 
-299. **得到博客静态站生成器**（占号 2026-12-12，待回填）
+299. **得到博客静态站生成器**（占号 2026-12-12）
     - 用户指令：把 Halo 中【得到】的博客做成静态页面，要有音频，域名用 `dedao.haoshenqi.top`。
     - 口径：只读 Halo 公开内容 API，生成独立静态站；不接入 MagicBook Flask、不改书库与登录。
       音频沿用原站规则 `dedao-mp3/{子系列}/{标题}.mp3`，不下载、不转码。
     - 交付：`tools/static-site/` 生成器；产物含首页、5 个系列页、537 篇详情、内嵌搜索、404 与 manifest。
-    - 状态：**开发完成待验收**。
+    - 修复：`posts/` 下的系列页与详情页此前生成 `./assets/site.css`，从子目录会解析到
+      `/posts/assets/site.css` 导致样式缺失；`_head` 改为按页型显式传入 `../` 基准路径，
+      并补系列页/详情页回归测试。
+    - 验证：定向测试 6 passed；全量构建 537 篇详情、5 个系列页、545 个 HTML，
+      `/posts/` 下错误 CSS 引用为 0；线上抽验系列页与详情页均 200 且资源路径正确，
+      CSS SHA-256 与源资产一致，抽验 MP3 返回 `200 audio/mpeg`。
+    - 发布：分支 `feat/r299-dedao-static-site`，修复 commit `c8e8095c`；
+      生产静态站 Server 2 `/app/static-sites/dedao/html/posts/` 已同步 542 个页面。
+    - 状态：**已完成**（2026-12-12 用户线上验收）。

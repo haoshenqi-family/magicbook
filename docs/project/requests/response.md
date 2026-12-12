@@ -6,6 +6,7 @@
 **归档索引**
 
 - `response-archive/response-R286-R287.md`：R286 生词悬停释义卡 / R287 划词翻译与生词划线拆分——2026-12-07 R297 写入触发轮转搬移，原样搬移不改写
+- `response-archive/response-R288.md`：R288 新增 dev 测试环境与双环境发版流程——2026-12-12 R299 写入触发轮转搬移，原样搬移不改写
 
 - `response-archive/response-R285.md`：R285 · Buddy 头顶滚动复习气泡（2026-11-06）——2026-12-01 R296 写入触发轮转搬移，原样搬移不改写
 
@@ -132,36 +133,6 @@
 ---
 
 > 归档索引：[response-R01-R31.md](response-archive/response-R01-R31.md) · [response-R32-R49.md](response-archive/response-R32-R49.md) · [response-R50.md](response-archive/response-R50.md) · [response-R51-R70.md](response-archive/response-R51-R70.md) · [response-R70-R80.md](response-archive/response-R70-R80.md) · [response-R81-R101.md](response-archive/response-R81-R101.md) · [response-R102-R110.md](response-archive/response-R102-R110.md) · [response-R111-R119.md](response-archive/response-R111-R119.md)（2026-10-08 R129 补账搬移）· [response-R120-R125.md](response-archive/response-R120-R125.md)（2026-10-08 R135 写入触发搬移，含 R134 登记的窗口欠账补账）· [response-R126-R131.md](response-archive/response-R126-R131.md)（2026-10-09 R141 写入触发轮转搬移）· [response-R132-R133.md](response-archive/response-R132-R133.md)（2026-10-10 R143 写入触发轮转搬移） · [response-R134.md](response-archive/response-R134.md)（2026-10-10 R144 写入触发轮转搬移） · [response-R135-R137.md](response-archive/response-R135-R137.md)（2026-10-10 R147 写入触发轮转搬移，含 R145/R146 两次写入的窗口欠账补账） · [response-R138.md](response-archive/response-R138.md)（2026-10-11 R152 写入触发轮转搬移） · [response-R139.md](response-archive/response-R139.md)（2026-10-11 R153 写入触发轮转搬移） · [response-R140.md](response-archive/response-R140.md)（2026-10-11 R153 复核后的补搬——R152 写入时搬走 R138 后窗口仍为 11） · [response-R141-R142.md](response-archive/response-R141-R142.md)（2026-10-11 R155 集成时窗口超限搬移） · [response-R144-R153.md](response-archive/response-R144-R153.md)（2026-10-12 R161 写入触发轮转搬移，清并行欠账 R144–R153） · [response-R154.md](response-archive/response-R154.md)（2026-10-12 R165 写入触发轮转搬移） · [response-R155-R156.md](response-archive/response-R155-R156.md)（2026-10-13 R166 写入触发轮转搬移，含同日同编号「细筛」那条） · [response-R157.md](response-archive/response-R157.md)（2026-10-13 R166 分支 merge origin/develop 后窗口仍达 11，续搬最旧一节） · [response-R156-mic.md](response-archive/response-R156-mic.md) · [response-R158.md](response-archive/response-R158.md)（2026-10-13 R168 写入触发轮转搬移）（2026-10-13 R167 写入触发轮转搬移；与 response-R155-R156.md 里的同编号「细筛」条目不同事） · [response-R160-R164.md](response-archive/response-R160-R164.md)（2026-10-14 R172 写入触发轮转搬移，窗口转入 R161 起） · [response-R161-R162.md](response-archive/response-R161-R162.md)（2026-10-14 R173 写入触发轮转搬移，窗口转入 R165 起） · [response-R165-R173.md](response-archive/response-R165-R173.md)（2026-10-15 R183 写入触发轮转搬移，窗口转入 R174 起） · [response-R174-R177.md](response-archive/response-R174-R177.md)（2026-10-16 R185 写入触发轮转搬移，窗口转入 R178 起） · [response-R175.md](response-archive/response-R175.md)（2026-10-16 R188 写入触发轮转搬移） · [response-R214-C.md](response-archive/response-R214-C.md)（2026-10-25 R229 写入触发轮转搬移：R214 子项 C 整本任务代价面板；与既有 response-R214.md（子项 A）不同事） · [response-R238.md](response-archive/response-R238.md)（2026-10-29 R250 / R252 并行写入轮转，原样搬移不改写） · [response-R239.md](response-archive/response-R239.md)（2026-10-29 R250 / R252 合并后窗口达 11 节轮转） · [response-R244.md](response-archive/response-R244.md)（2026-10-29 R250 / R252 合并后窗口达 11 节轮转） · [response-R243.md](response-archive/response-R243.md)（2026-10-29 R254 写入触发轮转搬移） · [response-R246.md](response-archive/response-R246.md)（2026-10-30 R256 写入触发轮转搬移） · [response-R247.md](response-archive/response-R247.md)（2026-10-31 R257 写入触发轮转搬移） · [response-R248.md](response-archive/response-R248.md)（2026-10-31 R258 写入触发轮转搬移） · [response-R253.md](response-archive/response-R253.md)（2026-11-01 R263 写入触发轮转搬移） · [response-R254.md](response-archive/response-R254.md)（2026-11-02 R267 写入触发轮转搬移）
-
-## 2026-11-07 · R288 新增 dev 测试环境（dev-magicbook）与双环境发版流程
-
-**对 R288 的回应**：用户指令「增加测试环境。新增两个 dev 容器 moon-well 和 magicbook，域名加 dev- 前缀。
-数据库等使用同样的即可。修改发布流程，merge develop 发 dev 环境、merge release 发正式环境。先更新所有文档，
-再改发布流程。」本仓承载 magicbook 侧 dev 环境资产与 AGENTS.md 分支口径；主号=ops R177
-（`ops/docs/dev-environment-2026-11.md` 整体设计），moon-well 同源号 R246。
-
-- **本仓改动（应用代码零改动）**：① `deploy/dev/` 四件套——compose.yaml（`magicbook-dev` host 网络
-  :8085、独立 `CONFIG_PATH`、书库共享、无 filebeat）、deploy.sh（:dev 分 tag + code-digest 判等）、
-  .env.example、README.md；② AGENTS.md「Git 分支管理」改 **develop→dev / release→生产 / master 冻结**
-  （R288 取代 master 的发布语义，worktree 规范 L46 引用同步）；③ DEPLOY.md CI/CD 节补双环境口径；
-  ④ LLD 落 `iterations/1.0/r288-dev-environment/`。
-- **独立 CONFIG_PATH 是硬前提**：`settings.config_port` 存 DB 会覆盖 `CALIBRE_PORT` 环境变量
-  （`cps/config_sql.py`），共用 config 目录时 dev 端口改不动；SECRET_KEY/调度开关（存 DB）随库走。
-- **app.db 复制自生产（用户拍板）**：初始化 = sqlite 在线备份复制 + `UPDATE settings SET config_port=8085`
-  + 关闭 `schedule_metadata_backup`/`schedule_reconnect`/`schedule_generate_book_covers`/
-  `schedule_generate_series_covers`（防夜间任务写共享 metadata.db）；账号/OIDC 绑定关系随库复制，登录即用。
-- **书库共享只读姿态**：`CALIBRE_LIBRARY_PATH=/app/magicbook/calibre-library`；dev 禁元数据编辑/投稿
-  入库/calibredb 写操作。
-- **MOON_WELL_READING_URL=http://fnos:8084**：指向 dev moon-well（R246），形成完整 dev 链路；
-  OIDC issuer/client 与生产同值，redirect 指向 dev 域（Authentik 白名单加条目）。
-- **门禁说明**：本改动无应用代码变更，pytest 不适用；验证以部署端到端 AC 为准（LLD §5）。
-
-**驻留登记**：worktree `../magicbook-r288-dev-environment`，分支 `chore/r288-dev-environment`，
-基线 `64753f0e`（origin/develop 最新点，R288 占号提交），状态=待 fnOS 落地与端到端验收；
-验收通过后 `worktree remove` → `branch -d`。
-
-**台账总结**：`requests.md` 第 288 条占号行本处对应；`response.md` 本次追加 1 节，窗口计算以
-merge 回主检出时为准（不足归档阈值）。
 
 ## R289 · 滚动复习正文升级为单词详情分页轮播（2026-11-08）
 
@@ -407,3 +378,27 @@ merge 回主检出时为准（不足归档阈值）。
   读回为 naive）。
 - **状态**：已部署 dev 待验收；生产仍为旧镜像，发版后次日 04:00 任务可复核
   `offset-naive` 日志不再出现。
+
+## R299 · 得到博客静态站生成器与子页样式修复（2026-12-12）
+
+**对 R299 的回应**：静态站已上线并通过用户线上验收；用户报出「首页有 CSS，
+点进 `/posts/` 页没有」后已定位并修复。
+
+- **根因**：系列页和详情页都在 `posts/` 子目录；`_head` 只用 `body_class == "post"`
+  推断层级，系列页传入空 `body_class`，三处资源与导航链接都错误生成 `./`。
+  首页恰好在根目录可用，所以缺陷只在进入子页后暴露。
+- **修复**：`_head` 增加 `base_path` 参数；系列页与详情页显式传 `../`，根页保持
+  `./`。系列页同步设置 `body_class="series"`，详情页保持 `body_class="post"`。
+  新增系列页与详情页回归测试。
+- **验证**：`tools/static-site/tests/test_generate.py` 6 passed；全量构建
+  537 篇详情、5 个系列页、545 个 HTML，`posts/` 下错误 CSS 引用为 0。
+  线上抽验系列页/详情页 200，CSS 路径正确，线上 CSS SHA-256 与源资产一致；
+  抽验 MP3 返回 `200 audio/mpeg`。
+- **部署**：因 R198 部署口径将 `posts/` 设为 Server 2 磁盘外挂目录，控制面普通
+  更新不覆盖该目录；已把修复产物同步到
+  `/app/static-sites/dedao/html/posts/`（542 个 HTML）。源码修复 commit `c8e8095c`。
+- **文档四问**：L1 能力不变；L2 无接口；L3/LLD 补子页相对路径边界；台账
+  `requests.md` R299 回填为已完成，AC 追加线上验收记录。
+
+**台账总结**：`requests.md` R299 回填；`response.md` 写入后 10 节，按十条窗口把
+R288 原样搬入 `response-archive/response-R288.md` 并登记索引。冲突记录：无。
