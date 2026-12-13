@@ -614,4 +614,19 @@
       生产静态站 Server 2 `/app/static-sites/dedao/html/posts/` 已同步 542 个页面。
     - 状态：**已完成**（2026-12-12 用户线上验收）。
 
-300. **magicbook release 发布**（占号 2026-12-13，待回填）
+300. **magicbook release 发布**（占号 2026-12-13，**已完成**）
+    - 用户指令：「发布一下magicbook release」。
+    - 发布范围：`origin/release..origin/develop` 代码树 `793bfbe`，即 R293–R299 批次；
+      develop 顶端仅含 R300 台账占号时，按既有闸门与 R293 口径按被测内容 `34a0c45` merge。
+    - 门禁：本地正式发布态 `pytest tests/` **1419 passed, 0 failed, 0 skipped**；
+      dev T1 **585 PASS / 0 FAIL / 0 SKIP**，guard 三向对账通过。首轮 T1 5 例失败
+      定位为 `storage_state.json` 停留在 2026-11-13，测试会话与 moon-well 代理令牌过期，
+      刷新会话后全绿；不是应用缺陷。
+    - 闸门：fnOS 标记被测 sha `34a0c45`、tree `793bfbe`；release merge 提交
+      `cd8bfbc` tree 相等，闸门放行。
+    - 发布：`develop @ 34a0c45 → release`，`--no-ff` merge `cd8bfbc`；正式镜像 tag
+      `release-20261213-cd8bfbc`，同时推进 `:latest`。fnOS 构建与 app-manager 部署
+      SUCCESS，生产容器 healthy，镜像 label `house.build-sha=cd8bfbc…`；生产首页
+      HTTP 200，近 3 分钟无 error / exception / traceback。
+    - 验收驻留清零：已合入的 `feat/audit-2026-12-magicbook` 与
+      `fix/r298-series-thumbnail-tz` worktree / 分支按「merge 即清」删除。
