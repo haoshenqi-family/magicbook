@@ -613,3 +613,5 @@
     - 发布：分支 `feat/r299-dedao-static-site`，修复 commit `c8e8095c`；
       生产静态站 Server 2 `/app/static-sites/dedao/html/posts/` 已同步 542 个页面。
     - 状态：**已完成**（2026-12-12 用户线上验收）。
+
+300. **magicbook release 发布**（占号 2026-12-13，待回填）
