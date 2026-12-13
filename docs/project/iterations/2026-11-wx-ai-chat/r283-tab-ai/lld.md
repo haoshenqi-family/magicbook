@@ -51,7 +51,7 @@
   → ✔ upload，TOTAL **65.3 KB / 66,836 Byte**；`cli islogin` 仍 `{"login":true}`。
   **不带 `--info-output`**（R280 实测触发 IDE `code 17` 二维码路径报错）。
   上传产生「开发版本」，仍需后台「版本管理」选为体验版。
-- 状态回写：修改意见挂 PingCode `MB-239`（`xB0tmxqa`，R280 载体），不新建 idea；
+- 状态回写：修改意见挂 R280 条目，不新建工作项；
   仍 `In progress`，真机验收通过后才 `Completed` 并清理驻留 worktree。
 - worktree：按「一次会话一个 worktree / 验收期驻留续作」复用
   `../magicbook-r280-ai-chat`（`feat/r280-ai-chat`），未新开树。

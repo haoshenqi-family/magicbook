@@ -47,7 +47,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 from . import constants, logger, isoLanguages, services, limiter
 from . import db, ub, config, app, csrf
-from . import calibre_db, kobo_sync_status
+from . import calibre_db, kobo_sync_status, audit
 from .nce.series import resolve_nce_book_no
 from .search import render_search_results, render_adv_search_results
 from .gdriveutils import getFileFromEbooksFolder, do_gdrive_download
@@ -2200,8 +2200,12 @@ def register():
     return render_title_template('register.html', config=config, title=_("Register"), page="register")
 
 
-def handle_login_user(user, remember, message, category):
+def handle_login_user(user, remember, message, category, source="password"):
     login_user(user, remember=remember)
+    # 审计：登录是身份链的起点，成功与失败都要可追溯；失败原因只记分类，不记密码。
+    audit.write_event("user.login", "user", user.id, "success",
+                      actor_type="user", actor_id=str(user.id), actor_name=user.name,
+                      detail={"source": source})
     flash(message, category=category)
     [limiter.limiter.clear(limit.limit, *limit.request_args) for limit in limiter.current_limits]
     # R213-C：表单没带 next 时落到站点配置的默认落点（/home 或原 / 发现页）
@@ -2283,7 +2287,7 @@ def login_post():
             return handle_login_user(user,
                                      remember_me,
                                      _(u"you are now logged in as: '%(nickname)s'", nickname=user.name),
-                                     "success")
+                                     "success", source="ldap")
         elif login_result is None and user and check_password_hash(str(user.password), form['password']) \
                 and user.name != "Guest":
             log.info("Local Fallback Login as: '{}'".format(user.name))
@@ -2291,7 +2295,7 @@ def login_post():
                                      remember_me,
                                      _(u"Fallback Login as: '%(nickname)s', "
                                        u"LDAP Server not reachable, or user not known", nickname=user.name),
-                                     "warning")
+                                     "warning", source="ldap_fallback")
         elif login_result is None:
             log.info(error)
             flash(_(u"Could not login: %(message)s", message=error), category="error")
@@ -2323,6 +2327,8 @@ def login_post():
                                          "success")
             else:
                 log.warning('Login failed for user "{}" IP-address: {}'.format(username, ip_address))
+                audit.write_event("user.login_failed", "user", user.id if user else None, "failed",
+                                  "wrong_credentials", actor_type="anonymous", actor_name=username)
                 flash(_(u"Wrong Username or Password"), category="error")
     return render_login(username, form.get("password", ""))
 
@@ -2331,6 +2337,8 @@ def login_post():
 @user_login_required
 def logout():
     if current_user is not None and current_user.is_authenticated:
+        # 审计要在清会话前写：logout 之后取不到 current_user。
+        audit.write_event("user.logout", "user", current_user.id, "success")
         ub.delete_user_session(current_user.id, flask_session.get('_id', ""))
         # R123: 会话已持久化（cookie 带 30 天滑动 Expires），登出必须整体清空——
         # 否则 moonwell_access_token / moonwell_refresh_token 滞留在被继续续期的

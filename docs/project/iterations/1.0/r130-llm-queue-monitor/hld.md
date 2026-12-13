@@ -1,7 +1,7 @@
 # HLD — R130 LLM 队列监控面板（四区块）
 
 > 状态：设计（草案 v1，2026-10-18，待用户第二轮讨论）
-> 关联：Ship [MAGICBOOK-143 / idea i7iJ3gwo](https://haoshenqi.pingcode.com/ship/ideas/i7iJ3gwo) · PJM 工作项 MAGICBOOK-4 · 同源 moon-well R118（后端已交付上线）· 扩展本仓 R126 `/llm-tasks` 面板。
+> 关联：历史外部编号 MAGICBOOK-143 / i7iJ3gwo · 历史工作项 MAGICBOOK-4 · 同源 moon-well R118（后端已交付上线）· 扩展本仓 R126 `/llm-tasks` 面板。
 > 前稿：`docs/project/_legacy/feat/llm-task-run/design/admin-monitor.md`（R130 US4 设计稿，行号已漂移，本文为其修订版）。
 
 ## 1. 目标与范围

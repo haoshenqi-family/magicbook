@@ -482,7 +482,7 @@ def reading_word_detail():
                            "reading word detail", method="GET")
 
 
-# ── 账号级阅读位置（R213-B / PJM MB-17） ────────────────────────────────────────
+# ── 账号级阅读位置（R213-B，历史外部编号 MB-17） ────────────────────────────────────────
 # Why 落 magicbook 本地库而不是 moon-well：位置是阅读器自身状态，读写都在本进程，
 # 且 moon-well 已有自己的学习侧进度（SRS/计划）语义，混在一起会让两侧口径互相拉扯。
 # 与 `ub.ReadBook` 的分工：它只回答「读没读完」，本表只回答「读到哪」（见 ub.ReadingProgress）。

@@ -282,7 +282,7 @@
 
 252. **书籍详情页展示整本朗读与翻译费用及缓存费用**（占号 2026-10-29）：用户原话「书籍详情页写一下完整听完大概需要多少token，完整翻译完大概需要积分，如果已经缓存了就写缓存需要的积分加原始需要的积分，比如 【完整朗读预计花费1（100）积分】1是缓存 100是全文朗读预计。详情也写一下。」口径：翻译按 `chars/4` 粗估 token，积分按 moon-well R222 的 `ceil(tokens × creditsPer1kToken / 1000)`；TTS 不按 token，全文生成按字符 `floor(chars / charsPerCredit)`，已缓存收听按 R213 的 `1 积分/段`。详情页在缓存齐备标识后固定展示两行摘要；已缓存时按「缓存值（全文原价）」并列，翻译缓存阅读 0 积分、朗读缓存收听 `段数×1` 积分；未缓存只显示全文生成原价，费率不可得时明确写暂不可得，不把未知显示成 0。实现：速览快照新增去重后的 `billableParagraphCount/billableCharCount`，新增 `cps/reading_insight/cost.py` 纯函数，`show_book()` 复用速览与 readiness 台账并读取 moon-well `/credit/billing`（5 分钟缓存、详情页 2 秒超时），不实时探测整本缓存；同时把 `/ajax/whole-book-estimate` 的翻译公式回正为 R222 比例计费。状态：**已上线待验收**（实现 `004c6a1f`，fnOS 构建 END OK、容器 healthy；定向 118 passed、全量 1133 passed；worktree `../magicbook-r252-book-cost-summary`，分支 `feat/r252-book-cost-summary`）。**翻译缓存 0 积分口径已被 R253 取代。**
 
-253. **缓存翻译按1积分每段计费**（占号 2026-10-29）：用户原话「缓存翻译不是也要1个积分吗」，随后拍板「按 **1 积分/缓存段** 修改」。本仓口径：详情页成本摘要的翻译缓存值改为 `cache_readiness.translate.total × 1`，文案由「缓存阅读」改为「缓存翻译」；朗读缓存收听仍为 `tts.total × 1`，两条链路段数分别取各自台账，不混用。同步更新整本缓存标识悬浮说明、L1/L3、R252 历史注记与需求基线 R253；不改详情页零缓存探针、整本任务接口或后台 token 计费。跨仓同源：moon-well R231。状态：**已上线待验收**（实现 `1e525b18`；定向 57 passed；fnOS 构建 `END OK`、容器 healthy；worktree `../magicbook-r253-cached-translation-billing`，分支 `feat/r253-cached-translation-billing`）。
+253. **缓存翻译按1积分每段计费**（占号 2026-10-29）：用户原话「缓存翻译不是也要1个积分吗」，随后拍板「按 **1 积分/缓存段** 修改」。本仓口径：详情页成本摘要的翻译缓存值改为 `cache_readiness.translate.total × 1`，文案由「缓存阅读」改为「缓存翻译」；朗读缓存收听仍为 `tts.total × 1`，两条链路段数分别取各自台账，不混用。同步更新整本缓存标识悬浮说明、L1/L3、R252 历史注记与需求基线 R253；不改详情页零缓存探针、整本任务接口或后台 token 计费。跨仓同源：moon-well R231。状态：**已上线 · Agent 复核通过（2026-11-11，待用户最终确认）**（实现 `1e525b18`；2026-10-29 定向 57 passed；fnOS 构建 `END OK`、容器 healthy；2026-11-11 复核定向 57 passed，dev `/book/223` 缓存翻译 384 积分、`/book/50` 缓存翻译 3,006 / 缓存收听 3,007 积分，moon-well R231 dev 第二次命中缓存仍扣 1 积分；原 worktree 已于 2026-11-07 全家族清理中删除）。
 
 254. **伙伴邮件弹层与 AI 对话抽屉分离**（占号 2026-10-29）：用户原话「邮件不要出现在AI伴读对话框中。当新邮件到达的时候，点击伙伴弹框显示邮件而不是跟AI伴读公用一个弹框」。口径：AI 抽屉只保留 Chat、会话工具与记忆面板，删除 R243 的 Chat/Mail 双页签与 Mail pane；登录态新增独立 `#buddy-mail-popover`。无伙伴浮层时点击 FAB，有最近成功未读打开邮件弹层、无未读打开 AI 对话；邮件弹层或 AI 抽屉已打开时再点 FAB 关闭当前浮层。邮件弹层与 AI 抽屉互斥，快捷气泡“对话”始终直接打开 Chat。弹层展示最近 5 封、未读数、全部已读和查看全部；打开弹层不标已读，展开单封才标已读。设置菜单【邮件】、完整 `/mail`、FAB 信封、伙伴隐藏后的唤回提示与统一 `MBMail` 状态不变；不改 moon-well 接口。状态：**已上线待验收**（实现 `96a75611` 已推 `origin/develop`；定向 138 passed、正式发布态全量 1203 passed / 0 failed；fnOS `build END OK`、app-manager `deploy SUCCESS`、容器 `running/healthy`、`house.build-sha=96a75611...`；worktree `../magicbook-r254-buddy-mail-popover`，分支 `fix/r254-buddy-mail-popover`，保留待验收）。
 
@@ -562,3 +562,54 @@
      - 状态：**开发完成待验收**（分支 `feat/r292-miniprogram-remove-ai`，worktree
        `../magicbook-r292-miniprogram-remove-ai` 驻留）。仓外待办：开发者工具上传新版本并提审；
        小程序后台名称 / 简介 / 类目里的 AI 描述需手动改。PingCode MB-245。
+
+293. **release-2026-11-13 批次发布：R285/R289–R292 上生产（全量测试+T1 闸门+双仓同窗）**（占号 2026-11-13）
+    - 用户令「跑全量测试，测试通过后发布正式版本 release」。全量 pytest **1400 全绿**（R279 投稿 5 例初判失败定位为本机缺 libmagic——`validate_mime_type` fail-closed 拒绝，Docker 镜像装 libmagic1 无此问题，brew 补装后 20/20 通过）。
+    - dev T1 **566/0/0**（0 SKIP）+ guard 三向 0 缺口；闸门标记被测 sha `4e446ea`（tree `3c75db5`）。develop 顶端仅余 docs-only 提交（553cff69），dev 容器不随 docs-only 前进——按用户拍板「按被测 sha merge」：merge `7f9e0fa` → 闸门 tree 精确相等 → 正式 tag `release-20261113-7f9e0fa`，生产重建 healthy（digest adac2b5）。
+    - 验证：magicbook.haoshenqi.top 匿名 302（登录跳转，正常）；端到端功能抽查归入各 R 项验收（R289 详情分页/R290 复习题面/R291 整页翻译/R292 小程序——R292 仍有仓外待办：开发者工具上传+提审、后台 AI 描述手改）。
+    - 同窗：moon-well `508205a`（R247–R254）+ 生产迁移三步（R251 v2 / r253 / r253b，见 moon-well R254 条目）。
+
+293. **Worktree 纪律同源修订：主检出优先、merge 即清**（主号 ops R187；2026-11-14，**已完成**）：本仓 `AGENTS.md`「Git Worktree 使用规范」节按 ops R187 新口径重写——主检出空闲时直接切任务分支开发（默认），主检出被占才建 worktree，干净复跑用 detached 临时树；merge 后立即 `worktree remove` + `branch -d`，验收状态由 PingCode idea `In progress` 承载；同编号互斥扩到「主检出任务分支或 worktree 均算」。`../ops/tools/worktree-doctor.sh` 巡检清理，本轮清掉本仓 r289/r291/r292 三棵已合入驻留树及分支。纯文档 push，dev 链 docs-only SKIP。
+
+294. **buddy 快捷动作切 moon-well 薄代理+存量懒迁移，配置面新增三项扩展动作（与 magiclens 悬浮球同源）**（占号 2026-11-15；2026-11-15 开发完成待验收）：①**背景**——用户拍板「两颗球同一份配置」：magiclens 扩展悬浮球的气泡（buddy 对话/整页翻译/回顾/生词高亮等）要与 buddy 页快捷动作同一服务端真值。moon-well R260 已扩白名单（+highlight/page-translate/review），本仓把 R234 以来仍写本地 view_settings 的保存路由切换到真值源。②**路由改造**（cps/routes/buddy.py buddy_quick_actions）——GET/POST 切 `_moonwell_proxy("/buddy/quick-actions[/save]")`（moon-well BuddyService javadoc 预留的薄代理形态；client 回包是 response.text，路由侧 `_quick_actions_json` 统一解 JSON）；**存量懒迁移**：moon-well stored=False 且 view_settings 有真实存量选择 → 代用户回填一次（幂等，每用户首次访问自愈，恰好存过默认四项也算保存行为照迁；无批量脚本）；**离线兜底**：moon-well 不可用/未登录 GET 退回本地 view_settings （R234 归一语义不变，页面不瘫）、POST 透 502 真实原因不静默；POST 成功后本地 view_settings 以 moon-well 归一结果同步覆写为热兜底。③**配置面**——available +3（highlight 生词高亮 / page-translate 整页翻译 / review 回顾词卡，gettext 三 msgid 入 zh_Hans_CN po+pybabel 编译；buddy.js chips 带「仅扩展（仅扩展）」标——勾选只影响扩展球）；ai_chat.js renderBubbles 按 HOST_ACTION_IDS 过滤（selection 混入扩展 id 静默跳过，不渲染空泡不进 dispatch）。④**验证**——tests/test_buddy_page.py 12/12 绿（新增 ext_only 目录/扩展 id 混选/懒迁移自愈/moonwell_down 兜底+502 四组用例；内存真值源 fixture 模拟 moon-well R260 归一口径；原「view_settings 读归一」用例改挂 moonwell_down ——真值迁移后该路径只活在离线兜底）。⑤**配套**——moon-well R260（白名单）+ magiclens R70（扩展拉取渲染）接力；三仓先落 dev 生产随批次。⑥**遗留**——dev 真机验收待三仓齐；存量生产用户迁移走懒迁移无需脚本；PingCode idea 待用户令。
+
+295. **OIDC 回调失败兜底：捕获 OAuth 异常并引导重新登录（修 /oidc/callback 500）**（占号 2026-11-27；2026-11-27 开发完成待验收）
+    - **现象**：线上偶发 `/oidc/callback` 500「服务器内部错误」白页，用户报「登录失败」，非 100% 复现。实测三种异常回跳——`?code=fake&state=fake`（无 cookie 与带 cookie 各一次）、`?code=&state=`、`?error=access_denied`——全部返回 500，说明 `authorize_access_token()` 完全没有异常兜底。
+    - **根因**：state 取不回（换浏览器 / 无痕窗口 / App 内嵌 webview 打开回跳链接、两个标签页同时登录把 state 覆盖）、授权码过期或被复用、Authentik 直接回 `?error=`、token 端点不可达时，authlib 抛 `OAuthError` / `RequestException`；异常落到全局 500 处理器，用户没有「重新登录」的出路，日志里只有一条 traceback，分不清是哪种失败。
+    - **修复**：`callback()` 拆出 `_finish_callback()`，外层捕获 `OAuthError`（warning 记 error / description / state 是否还在 / oidc_next 是否还在）与其他异常（exception），统一 flash 提示并 302 回登录页；`userinfo` 为空补护栏（原会 `AttributeError`）。成功路径（建号/绑定/补充 OIDC 字段/token 交换/落点）逻辑一行未改。
+    - **验证**：新增 `tests/test_r295_oidc_callback_errors.py` 6 例（OAuthError、Authentik `?error=`、传输层异常、userinfo 请求失败、空 userinfo、日志口径含 state_present）；连带 OIDC 相关回归（test_oidc / oidc_admin_role / oidc_signup / r256 侧栏 / r225 读者位）共 **69 passed**。
+    - **未做**：`home.haoshenqi.top` 的 AAAA 记录指向 NAS（IPv6 直连返回 fnOS 自签名证书，`requests` 走 IPv6 必 SSLError）属运维侧 DNS/证书问题，需人工处理，不在本 R 范围。
+
+296. **阅读与音频播放快捷键：空格播放暂停、Esc 退出弹框**（占号 2026-12-01，2026-12-01 开发完成待验收）：空格复用阅读器状态机与既有播放按钮，覆盖 EPUB 正文、单段朗读、划词发音、新概念课级音频、独立 MP3 与可见原生媒体；Esc 关闭设置、AI 抽屉、邮件和 Bootstrap 模态，保留多层浮层逐层退出。输入/编辑、按钮/链接、IME、长按与组合键不接管；无播放器时保留滚屏。验证与交付明细见 `response.md` R296。
+
+297. **审计能力接入：登录/登出/下载/删书/配置与用户管理审计**（占号 2026-12-07；**已部署 dev 待验收**）：新增 `cps/audit.py` 与 `ub.AuditEvent`（`audit_event` 表，只追加），审计用独立 engine/session（60s `busy_timeout`），避免复用业务 `scoped_session` 造成事务中途 commit/rollback。覆盖登录成功（password / ldap / ldap_fallback）、登录失败、登出、OIDC 登录成功、下载（web/OPDS/Kobo 汇聚点）、删书、配置更新（只记键名）与用户增改删。actor 只取 Flask 会话 `current_user`，不信任请求头；写失败只 ERROR。删书审计移到 `calibredb.session.commit()` 之后，避免「审计说有、库里没有」。门禁：`tests/test_audit_events.py` 5/5。LLD：`docs/project/iterations/2026-12-audit/r297-audit/lld.md`；L3：`docs/product/admin/features/audit.md`。
+
+298. **修复系列封面任务 offset-naive/offset-aware 时区比较崩溃**（占号 2026-12-09；开发完成待验收）
+     - 现象：线上 `generate book covers` 计划任务自 2026-11-09 起每天 04:00 报
+       `TypeError: can't compare offset-naive and offset-aware datetimes`，堆栈在
+       `cps/tasks/thumbnail.py:281` 系列封面比较；单本封面正常。
+     - 根因：Calibre `book.last_modified` 读回 aware UTC，`app.db.thumbnail.generated_at`
+       读回 naive UTC；单本路径 `thumbnail.py:144` 已做归一，系列路径漏了。
+     - 修法：新增 `_as_utc` / `_is_newer`，单本与系列两条封面路径统一按 UTC 比较；
+       不改表结构、不迁移数据、不改任务配置。
+     - 验证：新增 `tests/test_thumbnail_r298.py` 3 例；与封面/认证相关定向回归 12 passed。
+     - 文档：L3 `docs/product/library/features/cover-thumbnails.md`；LLD/AC
+       `docs/project/iterations/2026-12-maintenance/r298-series-thumbnail-tz/`；需求基线 R298。
+     - dev 实测：`build END OK (73c65b48)`、`magicbook-dev` healthy；容器内遍历 11 个系列、
+       230 次时间比较，原始比较会抛 `TypeError` 14 次，`_is_newer` 全部通过。
+     - 状态：**已部署 dev 待验收**（分支 `fix/r298-series-thumbnail-tz`，commit `73c65b48`）。
+
+299. **得到博客静态站生成器**（占号 2026-12-12）
+    - 用户指令：把 Halo 中【得到】的博客做成静态页面，要有音频，域名用 `dedao.haoshenqi.top`。
+    - 口径：只读 Halo 公开内容 API，生成独立静态站；不接入 MagicBook Flask、不改书库与登录。
+      音频沿用原站规则 `dedao-mp3/{子系列}/{标题}.mp3`，不下载、不转码。
+    - 交付：`tools/static-site/` 生成器；产物含首页、5 个系列页、537 篇详情、内嵌搜索、404 与 manifest。
+    - 修复：`posts/` 下的系列页与详情页此前生成 `./assets/site.css`，从子目录会解析到
+      `/posts/assets/site.css` 导致样式缺失；`_head` 改为按页型显式传入 `../` 基准路径，
+      并补系列页/详情页回归测试。
+    - 验证：定向测试 6 passed；全量构建 537 篇详情、5 个系列页、545 个 HTML，
+      `/posts/` 下错误 CSS 引用为 0；线上抽验系列页与详情页均 200 且资源路径正确，
+      CSS SHA-256 与源资产一致，抽验 MP3 返回 `200 audio/mpeg`。
+    - 发布：分支 `feat/r299-dedao-static-site`，修复 commit `c8e8095c`；
+      生产静态站 Server 2 `/app/static-sites/dedao/html/posts/` 已同步 542 个页面。
+    - 状态：**已完成**（2026-12-12 用户线上验收）。

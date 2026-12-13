@@ -44,7 +44,7 @@ from sqlalchemy.orm.attributes import flag_modified
 from sqlalchemy.exc import IntegrityError, OperationalError, InvalidRequestError, ArgumentError
 from sqlalchemy.sql.expression import func, or_, text
 
-from . import constants, logger, helper, services, cli_param
+from . import constants, logger, helper, services, cli_param, audit
 from . import db, calibre_db, ub, web_server, config, updater_thread, gdriveutils, \
     kobo_sync_status, schedule
 from .helper import check_valid_domain, send_test_mail, reset_password, generate_password_hash, check_email, \
@@ -384,6 +384,8 @@ def delete_user():
     for user in users:
         try:
             message = _delete_user(user)
+            audit.write_event("user.delete", "user", user.id, "success",
+                              detail={"name": user.name})
             count += 1
         except Exception as ex:
             log.error(ex)
@@ -1873,6 +1875,11 @@ def _configuration_update_helper():
         _configuration_result(_("Oops! Database Error: %(error)s.", error=e.orig))
 
     config.save()
+    # 审计：配置是权限与安全边界的开关（注册、匿名浏览、限流、登录方式），
+    # 只记录「改了哪些键」而不记值，避免把证书路径、限流串等敏感配置写进审计。
+    audit.write_event("config.update", "config", "site", "success",
+                      detail={"keys": sorted(k for k in to_save if k.startswith("config_")),
+                              "rebootRequired": bool(reboot_required)})
     if reboot_required:
         web_server.stop(True)
 
@@ -1958,6 +1965,8 @@ def _handle_new_user(to_save, content, languages, translations, kobo_support):
         content.kobo_only_shelves_sync = to_save.get("kobo_only_shelves_sync", 0) == "on"
         ub.session.add(content)
         ub.session.commit()
+        audit.write_event("user.create", "user", content.id, "success",
+                          detail={"name": content.name, "role": int(content.role or 0)})
         flash(_("User '%(user)s' created", user=content.name), category="success")
         log.debug("User {} created".format(content.name))
         return redirect(url_for('admin.admin'))
@@ -2007,6 +2016,8 @@ def _handle_edit_user(to_save, content, languages, translations, kobo_support):
     if to_save.get("delete"):
         try:
             flash(_delete_user(content), category="success")
+            audit.write_event("user.delete", "user", content.id, "success",
+                              detail={"name": content.name})
         except Exception as ex:
             log.error(ex)
             flash(str(ex), category="error")
@@ -2081,6 +2092,9 @@ def _handle_edit_user(to_save, content, languages, translations, kobo_support):
                                          page="edituser")
     try:
         ub.session_commit()
+        audit.write_event("user.update", "user", content.id, "success",
+                          detail={"name": content.name, "role": int(content.role or 0),
+                                  "passwordChanged": bool(to_save.get("password", ""))})
         flash(_("User '%(nick)s' updated", nick=content.name), category="success")
     except IntegrityError as ex:
         ub.session.rollback()

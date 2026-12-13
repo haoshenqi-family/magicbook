@@ -1,7 +1,7 @@
 # HLD — R214 书籍详情：简介/目录/难度/试读 + 整本任务代价面板 + 元数据修正
 
 > 状态：**定稿（2026-10-23 用户复核通过）**；拍板⑦（2026-10-23）：AI 简介**不提供「重新生成」按钮**，已生成即定稿
-> 迭代：1.0 · PJM 工作项 [MB-13](https://haoshenqi.pingcode.com/pjm/workitems/Ablr7c9a)（用户故事）· Ship 需求 MAGICBOOK-221
+> 迭代：1.0 · 历史外部编号 MB-13（用户故事）· 历史外部编号 MAGICBOOK-221
 > 来源：首访体验 QA 报告 §四（`docs/project/qa/2026-10-23/2026-10-23-qa-report.md`，截图 `a2-book-detail.png`）
 > 需求基线：[`docs/product/library/requirements.md`](../../../../product/library/requirements.md) §2 R214
 > 关联：R211（已上线，暴露了本条 §2-④ 的阅读入口问题）· R213（难度阶解析器共用）· moon-well R207（费率回传，待占号）

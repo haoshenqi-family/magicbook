@@ -1,6 +1,6 @@
 # 2026-10-credit-card · 工作项清单（magicbook）
 
-> magicbook 使用迭代计划承载 R242；后端主责为 moon-well R227，PingCode 需求 MB-233。
+> magicbook 使用迭代计划承载 R242；后端主责为 moon-well R227，需求落 magicbook 台账（跨仓同源 moon-well R227）。
 
 ## 目标
 

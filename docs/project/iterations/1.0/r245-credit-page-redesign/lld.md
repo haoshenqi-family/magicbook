@@ -3,7 +3,7 @@
 > 状态：**已上线待验收**（2026-10-29）
 > 范围：magicbook 前端；配套 moon-well R229 字段级时间兼容。
 > 上游：R205 充值倍率活动、R209 magicbook 充值页。
-> PingCode：需求 MB-235（`Nal8mNRY`）、缺陷 MB-21（`xn-uxsjb`）。
+> 历史外部编号：需求 MB-235（`Nal8mNRY`）、缺陷 MB-21（`xn-uxsjb`）。
 
 ## 1. 问题与目标
 

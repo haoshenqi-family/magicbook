@@ -55,7 +55,7 @@ from . import calibre_db, cli_param
 from .metadata_provider import outbound
 from .string_helper import strip_whitespaces
 from .tasks.convert import TaskConvert
-from . import logger, config, db, ub, fs
+from . import logger, config, db, ub, fs, audit
 from . import gdriveutils as gd
 from .constants import (STATIC_DIR as _STATIC_DIR, CACHE_TYPE_THUMBNAILS, THUMBNAIL_TYPE_COVER, THUMBNAIL_TYPE_SERIES,
                         SUPPORTED_CALIBRE_BINARIES)
@@ -1106,6 +1106,12 @@ def get_download_link(book_id, book_format, client):
             # collect downloaded books only for registered user and not for anonymous user
             if current_user.is_authenticated:
                 ub.update_download(book_id, int(current_user.id))
+            # 审计：下载是内容外流的主通道，web / OPDS / Kobo 都汇聚到这里，
+            # 在此一处留痕即可覆盖三条入口（client 区分来源）。
+            audit.write_event("book.download", "book", book.id, "success",
+                              detail={"format": book_format.upper(),
+                                      "client": client or "web",
+                                      "title": (book.title or "")[:200]})
             file_name = book.title
             if len(book.authors) > 0:
                 file_name = file_name + ' - ' + book.authors[0].name

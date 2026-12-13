@@ -1,6 +1,6 @@
 # L3 · 账号级阅读位置（reading-progress）
 
-> 建立：2026-10-23（R213-B / PJM MB-17）。读者＝改这块代码的人。
+> 建立：2026-10-23（R213-B，历史外部编号 MB-17）。读者＝改这块代码的人。
 > 接口契约见 [L2 §3](../interface.md)；本次实现细节见 [`project/iterations/1.0/r213-home-ia/lld.md`](../../../project/iterations/1.0/r213-home-ia/lld.md)。
 
 ## 实现方式
