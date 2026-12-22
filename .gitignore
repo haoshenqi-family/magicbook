@@ -43,6 +43,7 @@ library/metadata.db
 
 # Local tool state
 .local/
+/.cache/
 
 # Secrets — never commit real credentials
 .env
