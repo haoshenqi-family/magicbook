@@ -107,11 +107,16 @@ def _begin_trace():
 
 
 # MinIO 对外直链源清单（CSP 用；直链本身由 moon-well 按 minio.public-url 现拼，本站不代理二进制）。
-# R210 过渡态：`minio.haoshenqi.top`（443 经 VPS 反代，新入口）与 `home.haoshenqi.top:9001`
-# （旧入口）并列——先松 CSP、再翻 moon-well 的配置，否则翻转窗口内 TED 原声与伙伴头像会同时被拦。
+# R210/R302 过渡态：`minio.haoshenqi.top`（443 经 VPS 反代）、`home.haoshenqi.top:9001`
+# （旧入口）与 `minio.home.haoshenqi.top:47888`（家庭直连，绕过 VPS）并列——先松 CSP、
+# 再翻 moon-well 的配置，否则翻转窗口内 TED 原声与伙伴头像会同时被拦。
 # 待线上再无任何响应产出旧源（BuddyService/TedAudioService/LearningParagraphResolver 全部走新值），
 # 删掉旧条目收窄，这必须是单独一笔，别夹在功能改动里。
-MINIO_PUBLIC_ORIGINS = ("https://minio.haoshenqi.top", "https://home.haoshenqi.top:9001")
+MINIO_PUBLIC_ORIGINS = (
+    "https://minio.home.haoshenqi.top:47888",
+    "https://minio.haoshenqi.top",
+    "https://home.haoshenqi.top:9001",
+)
 
 
 @app.after_request

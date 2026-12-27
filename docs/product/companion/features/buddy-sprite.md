@@ -1,6 +1,6 @@
 # 伙伴动画皮肤（L3）
 
-> R301（2026-12-27）实现说明。读者：修改 Buddy 动画或资源治理的人。本次实现与验收见 [`r301-buddy-petdex-sprite`](../../../project/iterations/2026-12-buddy-sprite/r301-buddy-petdex-sprite/lld.md)。
+> R301（2026-12-27）实现说明；R302（2026-12-27）补充 dev 加载超时与 MinIO 入口修复。读者：修改 Buddy 动画或资源治理的人。本次实现与验收见 [`r301-buddy-petdex-sprite`](../../../project/iterations/2026-12-buddy-sprite/r301-buddy-petdex-sprite/lld.md)、[`r302-buddy-sprite-load`](../../../project/iterations/2026-12-buddy-sprite/r302-buddy-sprite-load/lld.md)。
 
 ## 范围
 
@@ -15,14 +15,15 @@
 
 | 伙伴位 | Petdex v1 来源 | 作者 | MinIO 对象 |
 | --- | --- | --- | --- |
-| `dobby` | `dobby-3` | Archit G. | `buddy/dobby-sprite-e934d67b8654.webp` |
-| `hedwig` | `nappy-owl` | wc H. | `buddy/hedwig-sprite-38bf71fea6f6.webp` |
-| `harry` | `desktop-pet-magic-pixel-refined` | 焘 汪. | `buddy/harry-sprite-eb0a844b7816.webp` |
-| `hermione` | `xingsha` | zyu | `buddy/hermione-sprite-75523b274b3b.webp` |
+| `dobby` | `dobby-3` | Archit G. | `buddy/dobby-sprite-7b029697515f.webp` |
+| `hedwig` | `nappy-owl` | wc H. | `buddy/hedwig-sprite-c7e3c17589b1.webp` |
+| `harry` | `desktop-pet-magic-pixel-refined` | 焘 汪. | `buddy/harry-sprite-c2edef8eea70.webp` |
+| `hermione` | `xingsha` | zyu | `buddy/hermione-sprite-ac54541c9a59.webp` |
 
 - 4 份 manifest 均无明确再分发许可，moon-well `deploy/buddy_sprite_sources.json` 统一登记为 `internal-testing-only`；公开或商业使用前必须取得授权或替换。
 - `hedwig/harry/hermione` 的动画是外形相近的白猫头鹰、少男巫师与女巫，不冒称官方授权角色；来源与 SHA-256 见 [buddy-ip-risk.md](buddy-ip-risk.md)。
 - 二进制 atlas 不入 Git；对象名带内容哈希，更新动画必须换 key。
+- R302 起 MinIO 上的交付对象是 Pillow `quality=85` 重编码的 WebP（约 7.1MB → 2.1MB，1536×1872 布局不变）；原始下载对象的 SHA-256 留在 moon-well `deploy/buddy_sprite_sources.json` 的 `sourceSha256`，交付对象哈希即对象名后缀。
 
 ## 数据契约
 
@@ -31,7 +32,7 @@
 ```json
 {
   "format": "PETDEX_V1",
-  "url": "https://minio.example/magicbook/buddy/dobby-sprite-e934d67b8654.webp",
+  "url": "https://minio.example/magicbook/buddy/dobby-sprite-7b029697515f.webp",
   "columns": 8,
   "rows": 9,
   "frameWidth": 192,
@@ -82,9 +83,9 @@
 ## 加载与降级
 
 1. `attach` 先验证元数据与同源代理 URL，再设置 Canvas 内部分辨率并创建 2D context。
-2. `new Image()` 经代理加载 atlas；`onload` 后调用 `image.decode()`。
+2. `new Image()` 经代理加载 atlas；`onload` 后调用 `image.decode()`。代理校验收到的公网 MinIO 白名单后，服务端优先用 `MINIO_ENDPOINT` 内网取对象（不绕公网反代），响应带 `Cache-Control: private, max-age=86400`。
 3. 只有解码成功且 `naturalWidth===1536 && naturalHeight===1872` 才移除 Canvas 的 `hidden`、画首帧并触发 `onReady`。
-4. 4xx/5xx/网络断开、12 秒超时、解码失败、尺寸不符、浏览器不支持 Canvas 2D、rAF 或 `Image.decode`，都调用一次 `onUnavailable`。
+4. 4xx/5xx/网络断开、30 秒超时、解码失败、尺寸不符、浏览器不支持 Canvas 2D、rAF 或 `Image.decode`，都调用一次 `onUnavailable`。
 5. FAB 必须等静态图 `onload` 和 sprite `onReady` 都成立才加 `has-sprite`；`onUnavailable`、静态图失败或重新加载 catalog 都会去掉 `has-sprite`。旧 `<img>` 始终留给静态降级，不删除。
 6. 花名册不删除 `<img class="buddy-avatar">`；sprite ready 才在 stage 上加 `buddy-sprite-ready`，CSS 隐藏静态图。失败回到静态图。
 
@@ -99,7 +100,7 @@
 ## 安全边界
 
 - 生产 JS/模板不含 `petdex.dev` 或 `assets.petdex.dev` 请求；不访问 Petdex API、CLI 或桌面端。
-- 不新增 CSP 源、不放宽 MinIO 白名单、不新增桶或对象前缀。
+- `img-src` 仍只允许 `'self'` 与 `data:`，不把 MinIO 源开放给浏览器 `<img>`；`media-src` 的 MinIO 源清单与 Buddy 图片代理白名单新增家庭直连 `https://minio.home.haoshenqi.top:47888`（R302），仍限定 `/magicbook/buddy/` 前缀与已有三源并列。不新增桶或对象前缀。
 - 渲染器不读取/写入 localStorage、sessionStorage、cookie 或用户内容；Canvas `aria-hidden="true"`，可访问名称仍由 FAB 按钮或卡片文本提供。
 - Canvas `pointer-events:none`，不改变 FAB 命中区、快捷气泡、拖拽、邮件信封和隐藏/唤回几何。
 - 精灵像素只从受控同源位图读取，不接受 SVG、HTML 或客户端上传的帧元数据。

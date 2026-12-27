@@ -31,6 +31,7 @@ def test_buddy_image_proxy_whitelist(admin_client, monkeypatch):
     """R220 头像改走同源代理：白名单外一律 400，前端三处头像已切代理。"""
     import cps.routes.buddy as buddy_routes
 
+    monkeypatch.delenv("MINIO_ENDPOINT", raising=False)
     rv = admin_client.get("/ajax/buddy/image?src=https://evil.example.com/x.png")
     assert rv.status_code == 400
 
@@ -56,6 +57,34 @@ def test_buddy_image_proxy_whitelist(admin_client, monkeypatch):
     assert rv.content_type.startswith("image/png")
     assert rv.data == b"png-bytes"
     assert seen["url"] == "https://minio.haoshenqi.top/magicbook/buddy/hedwig-full.png"
+    assert rv.headers["Cache-Control"] == "private, max-age=86400"
+
+
+def test_buddy_image_proxy_uses_internal_minio_and_direct_host(admin_client, monkeypatch):
+    """R302：家庭直连公网入口放行；服务端取字节走 MINIO_ENDPOINT，不再绕公网反代。"""
+    import cps.routes.buddy as buddy_routes
+
+    class FakeUpstream:
+        status_code = 200
+        content = b"webp-bytes"
+        headers = {"Content-Type": "image/webp"}
+
+    seen = {}
+
+    def fake_get(url, timeout):
+        seen["url"] = url
+        return FakeUpstream()
+
+    monkeypatch.setenv("MINIO_ENDPOINT", "192.168.31.9:9000")
+    monkeypatch.setattr(buddy_routes.http_requests, "get", fake_get)
+    rv = admin_client.get(
+        "/ajax/buddy/image?src=https://minio.home.haoshenqi.top:47888/magicbook/buddy/"
+        "hedwig-sprite-c7e3c17589b1.webp")
+    assert rv.status_code == 200
+    assert rv.content_type.startswith("image/webp")
+    assert rv.headers["Cache-Control"] == "private, max-age=86400"
+    assert seen["url"] == (
+        "http://192.168.31.9:9000/magicbook/buddy/hedwig-sprite-c7e3c17589b1.webp")
 
 
 @pytest.fixture

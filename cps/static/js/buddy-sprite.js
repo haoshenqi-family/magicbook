@@ -419,7 +419,8 @@
       verifyAndActivate(image);
     };
     image.onerror = fail;
-    loadTimer = window.setTimeout(fail, Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 12000);
+    // R302：同源代理首次加载多张 atlas 在弱网/中转链路上 12 秒会误判失败并永久回退静态图。
+    loadTimer = window.setTimeout(fail, Number(options.timeoutMs) > 0 ? Number(options.timeoutMs) : 30000);
     image.src = proxiedUrl;
 
     return controller;

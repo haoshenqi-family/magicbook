@@ -29,12 +29,13 @@
 
 | 伙伴位 | Petdex 来源 / 作者 | MinIO sprite 对象 | SHA-256 | 判定 |
 | --- | --- | --- | --- | --- |
-| `dobby` | `dobby-3` / Archit G. | `buddy/dobby-sprite-e934d67b8654.webp` | `e934d67b8654435530b64bc5781bdd3615ea267d5809cc126cdf0f36c2a23d7c` | HP 相关社区素材，无明确再分发许可 |
-| `hedwig` | `nappy-owl` / wc H. | `buddy/hedwig-sprite-38bf71fea6f6.webp` | `38bf71fea6f6f15fd2ffa833fc7913cccf93d6e58b0f2477f2546a771f075fb6` | 白猫头鹰近似形象，不冒称官方 Hedwig |
-| `harry` | `desktop-pet-magic-pixel-refined` / 焘 汪. | `buddy/harry-sprite-eb0a844b7816.webp` | `eb0a844b78164016576fb1a263bb9d116603b8a4f0090169cae53db2dc76b657` | 少男巫师近似形象，不冒称官方 Harry |
-| `hermione` | `xingsha` / zyu | `buddy/hermione-sprite-75523b274b3b.webp` | `75523b274b3b5f2b11ec46d0837ed2e694fae14e709e9fd72f8659e06eb75be4` | 女巫近似形象，不冒称官方 Hermione |
+| `dobby` | `dobby-3` / Archit G. | `buddy/dobby-sprite-7b029697515f.webp` | `7b029697515f07a480fbc539f4894b08d854cc3b9fbdc60ab65eeae128af2239` | HP 相关社区素材，无明确再分发许可 |
+| `hedwig` | `nappy-owl` / wc H. | `buddy/hedwig-sprite-c7e3c17589b1.webp` | `c7e3c17589b14e4114d578861bb90b949ff74ea225053bc1b188eca956c15e60` | 白猫头鹰近似形象，不冒称官方 Hedwig |
+| `harry` | `desktop-pet-magic-pixel-refined` / 焘 汪. | `buddy/harry-sprite-c2edef8eea70.webp` | `c2edef8eea7020ba992438ea6359cf61e1d2210105d19403d5e800230d8ad7c7` | 少男巫师近似形象，不冒称官方 Harry |
+| `hermione` | `xingsha` / zyu | `buddy/hermione-sprite-ac54541c9a59.webp` | `ac54541c9a59bfeb4c3db6a55b0e9c307ec352895b80ce9014806d3b3a877895` | 女巫近似形象，不冒称官方 Hermione |
 
 - 来源与作者逐项登记在 moon-well `deploy/buddy_sprite_sources.json`；4 份 manifest 均未提供授权书或再分发许可。
+- R302 为避免 dev 加载超时，将 4 份 atlas 以 WebP `quality=85` 重编码（布局不变、约 7.1MB → 2.1MB）后另行上传；上表为当前交付对象与其 SHA-256，原始 Petdex 对象的哈希保留在来源台账 `sourceSha256/sourceObject`。权利边界不因重编码改变。
 - 这些动画只允许在现有内测边界内验证；会扩大角色曝光面，**公开注册、对外宣传、商业化、上架前必须删除/替换，风险高于仅保留静态头像时**。
 
 ## 2. 风险
