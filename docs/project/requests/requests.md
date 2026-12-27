@@ -630,3 +630,5 @@
       HTTP 200，近 3 分钟无 error / exception / traceback。
     - 验收驻留清零：已合入的 `feat/audit-2026-12-magicbook` 与
       `fix/r298-series-thumbnail-tz` worktree / 分支按「merge 即清」删除。
+
+301. **Buddy 引入 Petdex 标准 8×9 动画皮肤（第一阶段 PoC）**（占号 2026-12-27，待回填）
