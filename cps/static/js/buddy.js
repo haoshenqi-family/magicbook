@@ -23,14 +23,76 @@
     return (data && data.success) ? data.result : null;
   }
 
+  var spriteControllers = [];
+  var spriteEntries = [];
+  var spriteObserver = null;
+
+  function buddyImageProxyUrl(url) {
+    if (!url) { return ""; }
+    return "/ajax/buddy/image?src=" + encodeURIComponent(url);
+  }
+
+  function cleanupSprites() {
+    if (spriteObserver) {
+      spriteObserver.disconnect();
+      spriteObserver = null;
+    }
+    spriteControllers.forEach(function (controller) { controller.destroy(); });
+    spriteControllers = [];
+    spriteEntries = [];
+  }
+
+  function ensureSpriteObserver() {
+    if (spriteObserver || !window.IntersectionObserver) { return spriteObserver; }
+    spriteObserver = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        spriteEntries.forEach(function (pair) {
+          if (pair.target === entry.target) {
+            pair.controller.setPaused(!entry.isIntersecting);
+          }
+        });
+      });
+    }, { rootMargin: "80px" });
+    return spriteObserver;
+  }
+
+  function attachSprite(stage, canvas, meta) {
+    if (!window.MBBuddySprite || !window.MBBuddySprite.attach) { return; }
+    var observer = ensureSpriteObserver();
+    var controller = null;
+    var entry = { target: stage, controller: null };
+
+    controller = window.MBBuddySprite.attach(canvas, meta, {
+      proxyUrl: buddyImageProxyUrl,
+      paused: !!observer,
+      onReady: function () {
+        if (spriteControllers.indexOf(controller) === -1) { return; }
+        stage.classList.add("buddy-sprite-ready");
+      },
+      onUnavailable: function () {
+        stage.classList.remove("buddy-sprite-ready");
+      }
+    });
+    controller.setState("idle");
+    entry.controller = controller;
+    spriteControllers.push(controller);
+    if (observer) {
+      spriteEntries.push(entry);
+      observer.observe(stage);
+    }
+  }
+
   function render(list) {
     var root = $("buddy-roster");
+    cleanupSprites();
     root.innerHTML = "";
     list.forEach(function (b) {
       var card = document.createElement("div");
       var locked = !b.owned && !b.claimable;
       card.className = "buddy-card" + (b.equipped ? " equipped" : "") + (locked ? " locked" : "");
 
+      var stage = document.createElement("div");
+      stage.className = "buddy-avatar-stage";
       var img = document.createElement("img");
       img.className = "buddy-avatar";
       img.src = (b.fullImageUrl || b.imageUrl)
@@ -38,7 +100,18 @@
         : "";
       img.alt = b.name;
       img.onerror = function () { img.style.visibility = "hidden"; };
-      card.appendChild(img);
+      stage.appendChild(img);
+      if (b.sprite) {
+        var canvas = document.createElement("canvas");
+        canvas.className = "buddy-sprite-preview";
+        canvas.width = 192;
+        canvas.height = 208;
+        canvas.setAttribute("aria-hidden", "true");
+        canvas.hidden = true;
+        stage.appendChild(canvas);
+        attachSprite(stage, canvas, b.sprite);
+      }
+      card.appendChild(stage);
 
       var name = document.createElement("div");
       name.className = "buddy-name";
@@ -138,6 +211,10 @@
     }
     load();
     initQuickActions();
+  });
+  window.addEventListener("pagehide", cleanupSprites);
+  window.addEventListener("pageshow", function (event) {
+    if (event && event.persisted) { load(); }
   });
 
   // ------------------------------------------------------------------

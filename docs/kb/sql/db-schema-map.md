@@ -79,7 +79,7 @@ conn.execute("""
 容器内执行：
 
 ```bash
-ssh ubuntu "ssh root@192.168.31.9 'docker exec magicbook python3 /tmp/query.py'"
+ssh root@192.168.31.9 "docker exec magicbook python3 /tmp/query.py"
 ```
 
 ## 4. 已知代价（不重要但要知道）

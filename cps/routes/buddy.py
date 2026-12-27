@@ -9,6 +9,7 @@ from cps.web import (
 from ..render_template import render_title_template
 from ..usermanagement import user_login_required
 import json
+import os
 
 from flask import jsonify
 from flask import Response
@@ -21,9 +22,13 @@ import requests as http_requests
 
 # R220 验收现场：个别浏览器环境（本机 Chrome 的拦截类扩展）会把跨站图片子资源
 # 直接 ERR_BLOCKED_BY_CLIENT，MinIO 直链在页内全部裂图而 CSP 并未拦截。伙伴头像
-# 属强感知 UI，改走同源代理：只放行 MinIO 公网两个入口下的 /magicbook/buddy/ 前缀，
+# 属强感知 UI，改走同源代理：只放行 MinIO 公网入口下的 /magicbook/buddy/ 前缀，
 # 防滥用（SSRF/开放代理）靠白名单 + 登录 + GET-only。
-_BUDDY_IMAGE_HOSTS = ("https://minio.haoshenqi.top", "https://home.haoshenqi.top:9001")
+_BUDDY_IMAGE_HOSTS = (
+    "https://minio.home.haoshenqi.top:47888",
+    "https://minio.haoshenqi.top",
+    "https://home.haoshenqi.top:9001",
+)
 _BUDDY_IMAGE_PATH_PREFIX = "/magicbook/buddy/"
 
 # 伙伴悬浮球 hover 快捷动作（类 iPhone 悬浮球）。动作全集 = 阅读页顶栏工具 +
@@ -116,13 +121,28 @@ def buddy_image_proxy():
     base = parsed.scheme + "://" + parsed.netloc
     if base not in _BUDDY_IMAGE_HOSTS or not parsed.path.startswith(_BUDDY_IMAGE_PATH_PREFIX):
         return jsonify({"success": False, "message": "invalid buddy image url"}), 400
+    # Why: 公网 URL 只用于白名单校验（浏览器 URL 形态）；服务端取字节优先走内网 MinIO，
+    # 避免 Tornado 单事件循环在公网反代链路上同步阻塞（R302 实测 4 张 atlas 等 26s）。
+    upstream_url = _buddy_upstream_url(parsed)
     try:
-        upstream = http_requests.get(source, timeout=10)
+        upstream = http_requests.get(upstream_url, timeout=10)
     except http_requests.RequestException:
         return jsonify({"success": False, "message": "buddy image upstream unreachable"}), 502
     if upstream.status_code != 200:
         return jsonify({"success": False, "message": "buddy image upstream error"}), upstream.status_code
-    return Response(upstream.content, mimetype=upstream.headers.get("Content-Type", "image/png"))
+    resp = Response(upstream.content, mimetype=upstream.headers.get("Content-Type", "image/png"))
+    resp.headers["Cache-Control"] = "private, max-age=86400"
+    return resp
+
+
+def _buddy_upstream_url(parsed):
+    endpoint = os.environ.get("MINIO_ENDPOINT", "").strip()
+    if not endpoint:
+        return parsed.geturl()
+    if "://" not in endpoint:
+        endpoint = "http://" + endpoint
+    query = "?" + parsed.query if parsed.query else ""
+    return endpoint.rstrip("/") + parsed.path + query
 
 
 @web.route("/ajax/buddy/quick-actions", methods=["GET", "POST"])

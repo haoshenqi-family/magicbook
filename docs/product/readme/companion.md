@@ -19,6 +19,7 @@
 - **流式回复**：回答逐字输出，生成中显示占位提示。
 - **聊天里不显示用量（R232）**：每条回答下面是干净的正文，不挂「tokens 输入/输出」这类灰字。用量照常记录、照常扣积分，需要核对时去【设置】【积分】的消耗明细看（「原因」列写明这一笔消耗了多少 token）。
 - **伙伴（buddy）**：伙伴是 AI 阅读按钮上的那张脸——领取、切换只改变外观，**不会改变 AI 作为英语老师的角色**。「账号 → 伙伴与 AI 伴读」`/buddy` 负责领取/装备伙伴、配置快捷动作，并提供“打开 AI 伴读”；对话仍复用全站共享抽屉。
+- **伙伴动画皮肤（R301）**：多比、雪鸮、哈利、赫敏支持 Petdex v1 8×9 动画：默认循环待机，AI 思考时切到查看态，45 秒无操作进入等待态，可见时收到站内信短暂挥手，聊天失败短暂表现失败状态；其余伙伴继续使用静态图。动画加载或尺寸不合规时无感回到原静态头像；系统开启「减少动态效果」时只显示当前状态首帧，页面不可见或花名册卡片离开视口时暂停。当前 4 份社区素材无明确再分发许可，仅限内测使用。
 
 ## 谁在用
 
@@ -34,6 +35,7 @@
 - L3：[AI 回复站内链接](../companion/features/ai-message-links.md)（允许范围、代码块行为与 XSS 边界）
 - L3：[伴读语音](../companion/features/buddy-voice.md)（语音输入与回复朗读怎么实现、边界在哪）
 - L3：[滚动复习](../companion/features/rolling-review.md)（头顶词卡的数据源、暂停条件与「认识」的真实语义）
+- L3：[伙伴动画皮肤](../companion/features/buddy-sprite.md)（Petdex v1 帧表、同源加载、状态映射、暂停与静态降级）
 - L3：[伙伴 IP 风险登记](../companion/features/buddy-ip-risk.md)（内测保留现有角色，正式对外发布前须替换为原创形象）
 - 历史设计（`docs/project/_legacy/feat/`）：[伴读 Agent 化 magicbook 侧设计](../../project/_legacy/feat/ai-agent/design/magicbook-side-design.md)
 - 后端契约权威：moon-well 伴读 Agent（`/ai/agent/*`，见 moon-well `docs/product/system/interface.md` §7；按需加载实现见 moon-well `docs/product/system/features/agent-skills.md`）

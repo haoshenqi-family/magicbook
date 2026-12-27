@@ -124,7 +124,11 @@ def test_reader_page_allows_ted_audio_minio_origin(app, make_response_headers):
     # R210：MinIO 对外入口由 home:9001 迁到 minio.haoshenqi.top（后端同一份对象，实测
     # Content-Length/ETag 全同）。过渡期两源并列——moon-well 的 minio.public-url 翻转后
     # 只产出新源；旧源待确认无任何响应再产出时，随单独一笔收窄一并从本断言里删掉。
-    for origin in ("https://minio.haoshenqi.top", "https://home.haoshenqi.top:9001"):
+    for origin in (
+        "https://minio.haoshenqi.top",
+        "https://home.haoshenqi.top:9001",
+        "https://minio.home.haoshenqi.top:47888",
+    ):
         assert origin in media_directive[0], (
             "media-src must allow the MinIO public origin " + origin +
             " for TED native audio; directive was: " + media_directive[0]
@@ -186,7 +190,8 @@ def test_non_reader_pages_still_block_blob_media(app, make_response_headers):
 # R210：MinIO 对外入口迁移 home:9001 → minio.haoshenqi.top，过渡期两源并列。
 MINIO_NEW_ORIGIN = "https://minio.haoshenqi.top"
 MINIO_LEGACY_ORIGIN = "https://home.haoshenqi.top:9001"
-MINIO_ORIGINS = (MINIO_NEW_ORIGIN, MINIO_LEGACY_ORIGIN)
+MINIO_DIRECT_ORIGIN = "https://minio.home.haoshenqi.top:47888"
+MINIO_ORIGINS = (MINIO_NEW_ORIGIN, MINIO_LEGACY_ORIGIN, MINIO_DIRECT_ORIGIN)
 
 
 def _img_directive(csp):

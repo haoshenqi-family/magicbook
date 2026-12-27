@@ -613,3 +613,24 @@
     - 发布：分支 `feat/r299-dedao-static-site`，修复 commit `c8e8095c`；
       生产静态站 Server 2 `/app/static-sites/dedao/html/posts/` 已同步 542 个页面。
     - 状态：**已完成**（2026-12-12 用户线上验收）。
+
+300. **magicbook release 发布**（占号 2026-12-13，**已完成**）
+    - 用户指令：「发布一下magicbook release」。
+    - 发布范围：`origin/release..origin/develop` 代码树 `793bfbe`，即 R293–R299 批次；
+      develop 顶端仅含 R300 台账占号时，按既有闸门与 R293 口径按被测内容 `34a0c45` merge。
+    - 门禁：本地正式发布态 `pytest tests/` **1419 passed, 0 failed, 0 skipped**；
+      dev T1 **585 PASS / 0 FAIL / 0 SKIP**，guard 三向对账通过。首轮 T1 5 例失败
+      定位为 `storage_state.json` 停留在 2026-11-13，测试会话与 moon-well 代理令牌过期，
+      刷新会话后全绿；不是应用缺陷。
+    - 闸门：fnOS 标记被测 sha `34a0c45`、tree `793bfbe`；release merge 提交
+      `cd8bfbc` tree 相等，闸门放行。
+    - 发布：`develop @ 34a0c45 → release`，`--no-ff` merge `cd8bfbc`；正式镜像 tag
+      `release-20261213-cd8bfbc`，同时推进 `:latest`。fnOS 构建与 app-manager 部署
+      SUCCESS，生产容器 healthy，镜像 label `house.build-sha=cd8bfbc…`；生产首页
+      HTTP 200，近 3 分钟无 error / exception / traceback。
+    - 验收驻留清零：已合入的 `feat/audit-2026-12-magicbook` 与
+      `fix/r298-series-thumbnail-tz` worktree / 分支按「merge 即清」删除。
+
+301. **Buddy 引入 Petdex 标准 8×9 动画皮肤（第一阶段 PoC）**（占号 2026-12-27；**In progress，实现与本地验证完成，待提交/部署验收**）：用户提出 `https://petdex.dev/docs#quick-start` 能否引入 Magicbook AI Buddy，在选型推荐后确认「按推荐来」，后又明确要求「搜索几个哈利·波特相关的 Pat 宠物，下载上传 MinIO 然后继续」。采用「精选资源转存 MinIO + moon-well 可选元数据 + magicbook Canvas 渲染」，不引入 Petdex CLI/桌面端或运行时 API；按用户最新要求把 4 份 Petdex v1 8×9（192×208）社区资源映射到现有 `dobby/hedwig/harry/hermione`，在 `/buddy` 与全站 FAB 播放，`robot` 等保持静态且旧静态图始终兜底。4 份均无明确再分发许可，来源台账与 IP 风险登记限定 `internal-testing-only`，公开/商业前必须授权或替换。不支持 8×11，不改 MagicLens/AI/计费/邮件/快捷动作。设计：`docs/project/iterations/2026-12-buddy-sprite/`；mentions moon-well R277。
+
+302. **修复 Buddy 动画皮肤加载超时回退静态图**（占号 2026-12-27；**In progress，修复完成待 dev 验收**）：用户 dev 验收 `/buddy` 报「没有发现有变化」。根因：R301 的 4 份 Petdex atlas 合计约 7.1MB，moon-well `minio.public-url` 指向经阿里云反代的入口，magicbook `/ajax/buddy/image` 在 Tornado 单事件循环里同步取图（首屏 sprite 响应约 26s），`buddy-sprite.js` 默认 12s 超时后永久隐藏 canvas 回退静态图。修复：Nacos `minio.public-url` 切家庭直连 `https://minio.home.haoshenqi.top:47888`（运维配置，moon-well R278 配套）；`MINIO_PUBLIC_ORIGINS` 与 `_BUDDY_IMAGE_HOSTS` 增补该源；图片代理校验公网白名单后优先用 `MINIO_ENDPOINT` 内网取对象并返回 `Cache-Control: private, max-age=86400`；加载超时 12s→30s。验证：相关测试 7 文件 90 passed，`buddy-sprite.js/buddy.js/ai_chat.js` `node --check` 通过，ops guard 三向对账缺口 0；dev 无头浏览器复验待部署后回填。LLD/AC：`docs/project/iterations/2026-12-buddy-sprite/r302-buddy-sprite-load/`。
