@@ -1,6 +1,6 @@
 # LLD · R301 Buddy Petdex 标准 8×9 动画皮肤
 
-> 状态：开发中（2026-12-27）
+> 状态：已上线（2026-12-27；开发 `2bd52e8b`，release merge `b0af9a5b`，生产 tag `release-20261227-b0af9a5`）
 > 需求基线：`docs/product/companion/requirements.md` §6.2
 > HLD：[`hld.md`](./hld.md) · 跨仓 moon-well R277 · AC：[`ac/acceptance.md`](./ac/acceptance.md)
 
@@ -224,7 +224,13 @@ CSS 只在 `has-sprite` 下切换显隐并给 Canvas 居中尺寸；保留现有
 
 任意单仓先回滚都不会破坏现有 Buddy；数据库列可空且不删，回滚不执行 destructive DDL。
 
-### 9.2 文档四问预答
+### 9.2 发布结果
+
+- 2026-12-27 用户确认 dev 验收通过后发布生产；magicbook 正式 tag `release-20261227-b0af9a5`，moon-well 正式 tag `release-20261227-45bb78f`。
+- dev 无头浏览器复验 4 张带 sprite 的花名册卡 Canvas 全部 ready 且连续帧不同；生产静态脚本已含 30s 超时，首页 200，MinIO 家庭直连对象 200 `image/webp`。
+- FAB、移动端等人工场景以用户验收结论为准；自动化证据见 R301/R302 AC 与本迭代 plan。
+
+### 9.3 文档四问预答
 
 - **L1 用户可见能力变了**：`docs/product/readme/companion.md` 说明支持标准动画皮肤的伙伴会播放动画，静态图兜底。
 - **L2 契约变了**：moon-well 对应伙伴/companion 接口说明登记可选 `sprite`；magicbook `docs/product/companion/interface.md` 登记消费与降级口径。

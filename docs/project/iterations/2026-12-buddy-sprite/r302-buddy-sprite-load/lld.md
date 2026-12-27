@@ -1,6 +1,6 @@
 # R302 · 修复 Buddy 动画皮肤在 dev 加载超时回退静态图
 
-状态：**In progress（开发完成，待部署验收）**
+状态：**已完成（2026-12-27；开发 `e5659741`，release merge `b0af9a5b`，生产 tag `release-20261227-b0af9a5`）**
 性质：缺陷修复，挂靠 R301；不改 `sprite` 数据契约，不改伙伴业务。
 
 ## 1. 现象
@@ -52,7 +52,8 @@
   `test_brand_consistency.py`、`test_buddy_animations_r244.py`、`test_mail_ui_r243.py`、
   `test_onboarding_tour.py` 共 **90 passed**；`buddy-sprite.js/buddy.js/ai_chat.js`
   `node --check` 通过；ops guard 三向对账缺口 0。
-- dev 无头浏览器实测：部署后回填。
+- dev 无头浏览器实测：`/buddy` 9 张卡中 4 个 sprite stage 全部 ready，4 个 Canvas 非空且相隔 450ms 的帧内容不同；对应静态 `<img>` 已隐藏，无 JS pageerror / console error。catalog 四个 `sprite.url` 均指向 `https://minio.home.haoshenqi.top:47888/...`，图片代理返回 200 `image/webp` 且带 `Cache-Control: private, max-age=86400`。
+- 2026-12-27 用户确认 dev 验收通过。生产发布后复验：magicbook 首页 200、容器 healthy、镜像 label `house.build-sha=b0af9a5b…`、正式 tag `release-20261227-b0af9a5`、线上 `buddy-sprite.js` 含 30000ms 超时；MinIO 家庭直连对象返回 200 `image/webp`。
 
 ## 6. 回滚
 
