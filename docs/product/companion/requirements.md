@@ -299,10 +299,35 @@
 
 - **验收要点**：`tests/test_r285_rolling_review.py`（新增 R289 分页守卫）与 `tests/test_r289_detail_cached_batch_proxy.py` 全绿；真机看「同词连翻、每页 ≤3 行、无缓存词回退简卡」。
 
+## 6.2 R301 Buddy 引入 Petdex 标准 8×9 动画皮肤（2026-12-27）
+
+- **来源**：用户提出 `https://petdex.dev/docs#quick-start` 能否引入 Magicbook AI Buddy，并在架构选型给出推荐后回复「按推荐来」。
+- **定性**：引入 Petdex 的**宠物包格式、动画资源组织方式和浏览器渲染能力**，不引入 Petdex CLI、桌面端或运行时 API，也不改变 AI 伴读的模型、记忆、积分与工具链路。
+
+**应该长什么样**：
+
+1. **标准格式**：第一阶段只支持 Petdex v1 的 8×9 sprite atlas，单帧 192×208，完整画布 1536×1872；资源可使用 PNG 或 WebP。
+2. **入口**：装备了动画皮肤的伙伴在 `/buddy` 花名册及全站 Buddy 悬浮球中播放动画；旧静态图必须继续存在并作为即时显示与失败降级。
+3. **状态**：默认 `idle`、伴读思考时 `review`、伙伴闲置超时后 `waiting`、收到站内信时短暂 `waving`、聊天请求失败时短暂 `failed`；其余 Petdex 状态暂时不绑定业务事件。
+4. **PoC 资源**：用户确认沿用站内现有哈利·波特伙伴位，接入 4 个 Petdex 社区 v1 包：`dobby ← Dobby (dobby-3)`、`hedwig ← Nappy Owl`、`harry ← Magic Desktop Pet Pixel Refined`、`hermione ← Xingsha`；`robot` 与其他 4 只保持静态。`hedwig/harry/hermione` 的素材只是外形相近的白猫头鹰/少男巫师/女巫，不冒称官方授权角色。4 份来源均未发现明确再分发许可，只允许内测验证；公开或商业使用前必须取得授权或替换。
+5. **资源边界**：图片由精选后上传到现有 MinIO `buddy/` 前缀，名称含内容哈希；浏览器只访问 Magicbook 同源代理，不直连 Petdex 或 `assets.petdex.dev`。
+6. **安全降级**：接口缺字段、格式未知、图片 404/损坏、尺寸不符或浏览器不支持时，无感回退现有静态头像；不得裂图、遮挡快捷气泡或扩大 CSP。
+7. **动效偏好**：`prefers-reduced-motion: reduce` 时只显示 `idle` 首帧；页面不可见或卡片离开视口时暂停逐帧播放。
+
+**边界**：
+
+- 不做 Petdex 在线图库、社区投稿、收藏、自动下载或用户自行上传。
+- 不支持 v2 的 8×11 格式、Petdex 桌面端 hook、Codex 活动联动或 Petdex CLI 命令。
+- 不改 MagicLens 扩展、AI 对话接口、moon-well AiGateway、计费、记忆、站内信与快捷动作配置。
+- PoC 不新增伙伴 code、不迁 `user_buddy`、不改变领取/装备/积分/成就语义。
+
+**验收要点**：见 `docs/project/iterations/2026-12-buddy-sprite/r301-buddy-petdex-sprite/ac/acceptance.md`。
+
 ## 7. 变更记录
 
 | 日期 | 变更 | 说明 |
 | --- | --- | --- |
+| 2026-12-27 | 新增 R301 | Buddy 引入 Petdex 标准 8×9 动画皮肤；按用户要求给 4 个现有伙伴位转入 Petdex 社区资源（仅内测），moon-well 下发元数据、magicbook 浏览器渲染，旧静态图始终兜底。 |
 | 2026-11-08 | 新增 R289 | 滚动复习正文升级为单词详情分页轮播：只用已缓存详解（新增只读批量代理，对端 moon-well R248），每词「基本意思 + 1 个随机模块」、同词连翻多页、每页 ≤3 行；无缓存词与接口失败回退 R285 简卡。用户拍板「六板块全上太长」。 |
 | 2026-11-06 | 新增 R285 | Buddy 头顶滚动复习：SRS 到期词纯文字轮播，复用既有队列与「认识」端点，零新增后端、零计费。讨论期「最近划词记录完全不存在」的说法按真实表结构修正为「查词历史表存在但不可查询、本轮不扩」。 |
 | 2026-11-01 | 新增 R265 | 站内信渲染承接 moon-well R235：积分到账按来源分流文案，新增购卡成功与余额不足/归零三类；历史无 source 邮件回退通用文案。 |

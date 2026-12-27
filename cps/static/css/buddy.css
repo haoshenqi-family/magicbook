@@ -58,10 +58,22 @@ body.blur .buddy-ai-entry {
 .buddy-card.equipped { border-color: #4285f4; box-shadow: 0 0 0 2px rgba(66,133,244,0.15); }
 .buddy-card.locked { opacity: 0.55; }
 
+.buddy-avatar-stage {
+  width: 96px; height: 96px;
+  display: flex; align-items: center; justify-content: center;
+}
 .buddy-avatar {
   width: 96px; height: 96px; border-radius: 50%;
   object-fit: cover; background: #f2f4f8;
 }
+.buddy-sprite-preview {
+  width: 96px; height: 96px; object-fit: contain;
+  display: none; pointer-events: none;
+  -webkit-user-drag: none; user-select: none;
+}
+.buddy-sprite-preview[hidden] { display: none; }
+.buddy-avatar-stage.buddy-sprite-ready .buddy-avatar { display: none; }
+.buddy-avatar-stage.buddy-sprite-ready .buddy-sprite-preview { display: block; }
 .buddy-name { font-size: 15px; font-weight: 600; color: #333; }
 
 /* 稀有度色签（炉石口径）：仅一个小标签 + 文字色，不做渐变/发光 */

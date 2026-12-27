@@ -631,4 +631,4 @@
     - 验收驻留清零：已合入的 `feat/audit-2026-12-magicbook` 与
       `fix/r298-series-thumbnail-tz` worktree / 分支按「merge 即清」删除。
 
-301. **Buddy 引入 Petdex 标准 8×9 动画皮肤（第一阶段 PoC）**（占号 2026-12-27，待回填）
+301. **Buddy 引入 Petdex 标准 8×9 动画皮肤（第一阶段 PoC）**（占号 2026-12-27；**In progress，实现与本地验证完成，待提交/部署验收**）：用户提出 `https://petdex.dev/docs#quick-start` 能否引入 Magicbook AI Buddy，在选型推荐后确认「按推荐来」，后又明确要求「搜索几个哈利·波特相关的 Pat 宠物，下载上传 MinIO 然后继续」。采用「精选资源转存 MinIO + moon-well 可选元数据 + magicbook Canvas 渲染」，不引入 Petdex CLI/桌面端或运行时 API；按用户最新要求把 4 份 Petdex v1 8×9（192×208）社区资源映射到现有 `dobby/hedwig/harry/hermione`，在 `/buddy` 与全站 FAB 播放，`robot` 等保持静态且旧静态图始终兜底。4 份均无明确再分发许可，来源台账与 IP 风险登记限定 `internal-testing-only`，公开/商业前必须授权或替换。不支持 8×11，不改 MagicLens/AI/计费/邮件/快捷动作。设计：`docs/project/iterations/2026-12-buddy-sprite/`；mentions moon-well R277。

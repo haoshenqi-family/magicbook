@@ -1,10 +1,27 @@
 # companion · L2 接口说明
 
-> 读者：调用者 / 集成者。本文件登记站内信消费侧代理、管理员运营发信后台、独立伙伴邮件弹层与 R260 AI 用户自我介绍代理；companion 的 AI 对话、伙伴目录等历史接口仍以文末指针为准。后端邮件事实、幂等、已读/已解决语义唯一权威是 moon-well R228；运营发信事实与批次审计唯一权威是 moon-well R230；用户自我介绍存储与提示词注入唯一权威是 moon-well R234。
+> 读者：调用者 / 集成者。本文件登记伙伴目录动画元数据、站内信消费侧代理、管理员运营发信后台、独立伙伴邮件弹层与 R260 AI 用户自我介绍代理；companion 的 AI 对话等历史接口仍以文末指针为准。后端邮件事实、幂等、已读/已解决语义唯一权威是 moon-well R228；运营发信事实与批次审计唯一权威是 moon-well R230；用户自我介绍存储与提示词注入唯一权威是 moon-well R234。
 
 ## 能力边界
 
 magicbook 只提供登录后的邮件入口、页面、纯文本渲染与薄代理，不创建、不解决、不删除邮件。伙伴、成就和积分邮件只负责通知与跳转，不能从邮件内直接领取。管理员运营发信页面只调用 moon-well 的管理员接口；发送批次、撤回与审计事实仍由 moon-well 持有。
+
+## 伙伴目录与可选动画皮肤（R301）
+
+伙伴目录与图片代理仍要求登录，magicbook 不新增伙伴端点：
+
+| magicbook 端点 | moon-well 端点 | 用途 |
+| --- | --- | --- |
+| `GET /ajax/buddy/catalog` | `POST /buddy/catalog` | 花名册、装备状态与可选动画元数据 |
+| `GET /ajax/buddy/image?src=<encoded>` | 同源代理读取 MinIO | 静态头像与 sprite atlas；只允许现有 MinIO `magicbook/buddy/` 范围 |
+
+- `BuddyVO` 原字段 `code/name/rarity/unlockType/imageUrl/fullImageUrl/owned/equipped/claimable` 不变；新增可空 `sprite`。
+- `sprite` 仅在 `format=PETDEX_V1`、`columns=8`、`rows=9`、`frameWidth=192`、`frameHeight=208` 且 `url` 非空时使用；缺字段、旧后端或布局不符一律按无动画处理。
+- 当前 4 个伙伴位 `dobby/hedwig/harry/hermione` 由 moon-well 返回 `sprite`；`robot` 等其余伙伴为 `null` 或缺省。
+- 消费方必须把 `sprite.url` 交给现有图片代理包装，不得直接让浏览器加载 `url`；单张 atlas 的像素尺寸必须严格为 1536×1872，否则不接管显示。
+- 动画是增强层：任意加载、解码、尺寸或浏览器能力失败都保留静态 `fullImageUrl || imageUrl`，不改变目录错误语义。
+
+帧表、状态映射与暂停规则见 [伙伴动画皮肤](features/buddy-sprite.md)。
 
 ## 页面
 

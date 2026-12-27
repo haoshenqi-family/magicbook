@@ -23,6 +23,20 @@
 - 资产不入 git，存 MinIO `magicbook` 桶 `buddy/` 前缀；上传脚本 `moon-well/deploy/upload_buddy_assets.py`。
 - 除 `robot` 与 `hedwig`（新用户领取）外，其余 7 只在花名册中显示为「成就解锁」，本期不可领取。
 
+### 1.1 R301 新增动画素材（2026-12-27）
+
+用户明确要求使用哈利·波特相关 Petdex 宠物接入现有伙伴位。当前仅映射到已有 code，不新增伙伴；4 份来源均未发现明确再分发许可，按 **internal-testing-only** 登记。
+
+| 伙伴位 | Petdex 来源 / 作者 | MinIO sprite 对象 | SHA-256 | 判定 |
+| --- | --- | --- | --- | --- |
+| `dobby` | `dobby-3` / Archit G. | `buddy/dobby-sprite-e934d67b8654.webp` | `e934d67b8654435530b64bc5781bdd3615ea267d5809cc126cdf0f36c2a23d7c` | HP 相关社区素材，无明确再分发许可 |
+| `hedwig` | `nappy-owl` / wc H. | `buddy/hedwig-sprite-38bf71fea6f6.webp` | `38bf71fea6f6f15fd2ffa833fc7913cccf93d6e58b0f2477f2546a771f075fb6` | 白猫头鹰近似形象，不冒称官方 Hedwig |
+| `harry` | `desktop-pet-magic-pixel-refined` / 焘 汪. | `buddy/harry-sprite-eb0a844b7816.webp` | `eb0a844b78164016576fb1a263bb9d116603b8a4f0090169cae53db2dc76b657` | 少男巫师近似形象，不冒称官方 Harry |
+| `hermione` | `xingsha` / zyu | `buddy/hermione-sprite-75523b274b3b.webp` | `75523b274b3b5f2b11ec46d0837ed2e694fae14e709e9fd72f8659e06eb75be4` | 女巫近似形象，不冒称官方 Hermione |
+
+- 来源与作者逐项登记在 moon-well `deploy/buddy_sprite_sources.json`；4 份 manifest 均未提供授权书或再分发许可。
+- 这些动画只允许在现有内测边界内验证；会扩大角色曝光面，**公开注册、对外宣传、商业化、上架前必须删除/替换，风险高于仅保留静态头像时**。
+
 ## 2. 风险
 
 | 项 | 说明 |
@@ -46,8 +60,9 @@
 ### 3.2 美术资产
 
 - MinIO 对象名与 code 对齐：`buddy/<code>-full.png`、`buddy/<code>-head.png`。
-- 上传走 `moon-well/deploy/upload_buddy_assets.py`；替换后确认 18 个对象（9 只 × 2）全部到位，缺一张会导致裂图或 FAB 文字兜底。
+- 上传走 `moon-well/deploy/upload_buddy_assets.py`；替换后确认 18 张静态图（9 只 × 2）和 4 个 `*-sprite-<sha12>.webp` 对象都已替换/清理。
 - 头像用于 FAB 与 `/me`，全身图用于 `/buddy` 花名册；两张图都要换，不能只换一张。
+- R301 的 4 个 sprite 对象由 `BuddyDefinitionService` 播种、经 `/ajax/buddy/image` 同源代理渲染；删除或替换时必须同步清空 `buddy_def.sprite_format/sprite_object` 或换对象 key。
 
 ### 3.3 前端硬编码
 
@@ -79,6 +94,7 @@
 - [ ] `BuddyDefinitionService` 与新资产替换完成，`buddy_def` / `user_buddy` 迁移并验证。
 - [ ] 全仓搜索 `harry|hedwig|hermione|dumbledore|snape|dobby|neville|ron`（代码、i18n、测试、文档）无残留可见引用。
 - [ ] MinIO `buddy/` 下无旧角色对象；CDN/浏览器缓存已失效。
+- [ ] 4 个 `*-sprite-<sha12>.webp` 对象、来源台账和 `buddy_def.sprite_*` 已同步替换或清空，浏览器不再请求旧 sprite。
 - [ ] 对外截图、宣传文案、应用商店素材不含旧角色。
 - [ ] 本文件更新为「已替换」，记录替换日期与 commit。
 

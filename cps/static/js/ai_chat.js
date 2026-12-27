@@ -577,12 +577,61 @@
   //   会裂图；用 new Image() 预载成功才加 has-buddy，失败/未装备一律保留「AI」文字兜底。
   // ------------------------------------------------------------------
   var fabIdleTimer = null;
+  var buddySpriteController = null;
+  var buddySpriteBaseState = "idle";
+
   function buddyImageProxyUrl(url) {
     if (!url) { return ""; }
     return "/ajax/buddy/image?src=" + encodeURIComponent(url);
   }
 
+  function setBuddySpriteBaseState(state) {
+    buddySpriteBaseState = state;
+    if (buddySpriteController) {
+      buddySpriteController.setState(state);
+    }
+  }
+
+  function syncBuddySpriteBaseState() {
+    var fab = document.getElementById("ai-companion-fab");
+    if (fab && fab.classList.contains("buddy-thinking")) {
+      setBuddySpriteBaseState("thinking");
+    } else if (fab && fab.classList.contains("buddy-sleep")) {
+      setBuddySpriteBaseState("waiting");
+    } else {
+      setBuddySpriteBaseState("idle");
+    }
+  }
+
+  function triggerBuddySprite(state) {
+    if (buddySpriteController) {
+      buddySpriteController.trigger(state);
+    }
+  }
+
+  function pauseBuddySprite(paused) {
+    if (buddySpriteController) {
+      buddySpriteController.setPaused(paused);
+    }
+  }
+
+  function destroyBuddySprite() {
+    if (buddySpriteController) {
+      buddySpriteController.destroy();
+      buddySpriteController = null;
+    }
+    var fab = document.getElementById("ai-companion-fab");
+    if (fab) {
+      fab.classList.remove("has-sprite");
+    }
+    var canvas = document.getElementById("ai-companion-fab-sprite");
+    if (canvas) {
+      canvas.hidden = true;
+    }
+  }
+
   function loadBuddyFab() {
+    destroyBuddySprite();
     $.getJSON("/ajax/buddy/catalog")
       .then(function (raw) {
         var list;
@@ -592,13 +641,48 @@
         var imageUrl = equipped && (equipped.fullImageUrl || equipped.imageUrl);
         var proxiedUrl = buddyImageProxyUrl(imageUrl);
         if (!proxiedUrl) { return; }
+        var staticReady = false;
+        var spriteReady = false;
+        var controller = null;
+        var canvas = document.getElementById("ai-companion-fab-sprite");
+        var sprite = equipped && equipped.sprite;
+        var wrap = document.getElementById("ai-companion-fab-wrap");
+
+        function syncSpriteVisibility() {
+          if (controller && controller !== buddySpriteController) { return; }
+          $("#ai-companion-fab").toggleClass("has-sprite", staticReady && spriteReady);
+        }
+
+        if (canvas && sprite && window.MBBuddySprite && window.MBBuddySprite.attach) {
+          controller = window.MBBuddySprite.attach(canvas, sprite, {
+            proxyUrl: buddyImageProxyUrl,
+            paused: !!(wrap && wrap.classList.contains("buddy-hidden")),
+            onReady: function () {
+              if (controller !== buddySpriteController) { return; }
+              spriteReady = true;
+              syncSpriteVisibility();
+            },
+            onUnavailable: function () {
+              if (controller !== buddySpriteController) { return; }
+              spriteReady = false;
+              syncSpriteVisibility();
+            }
+          });
+          buddySpriteController = controller;
+          controller.setState(buddySpriteBaseState);
+        }
+
         var probe = new Image();
         probe.onload = function () {
+          staticReady = true;
           $("#ai-companion-fab-img").attr("src", proxiedUrl);
           $("#ai-companion-fab").addClass("has-buddy");
+          syncSpriteVisibility();
           startFabIdle();
         };
-        probe.onerror = function () { /* 图片未就绪：保留文字兜底 */ };
+        probe.onerror = function () {
+          destroyBuddySprite();
+        };
         probe.src = proxiedUrl;
       })
       .fail(function () { /* 代理不可达：静默保留文字兜底 */ });
@@ -846,11 +930,13 @@
       fabIdleTimer = setTimeout(function () {
         if (!$("#ai-companion-fab").hasClass("buddy-thinking")) {
           $("#ai-companion-fab").addClass("buddy-sleep");
+          setBuddySpriteBaseState("waiting");
         }
       }, 45000);
     }
-    $(document).on("mousemove keydown click", function () {
+    $(document).on("mousemove keydown click touchstart", function () {
       $("#ai-companion-fab").removeClass("buddy-sleep");
+      syncBuddySpriteBaseState();
       resetIdle();
     });
     resetIdle();
@@ -882,6 +968,7 @@
     var done = function () {
       wrap.classList.remove("buddy-vanishing");
       wrap.classList.add("buddy-hidden");
+      pauseBuddySprite(true);
       setRestoreTab(true);
       syncLetterBadge();
       try { localStorage.setItem(BUDDY_HIDDEN_KEY, "1"); } catch (e) {}
@@ -901,6 +988,7 @@
     setRestoreTab(false);
     clearLetterBadge();
     wrap.classList.remove("buddy-hidden");
+    pauseBuddySprite(false);
     try { localStorage.setItem(BUDDY_HIDDEN_KEY, "0"); } catch (e) {}
     if (buddyReducedMotion()) return;
     wrap.classList.add("buddy-appearing");
@@ -917,6 +1005,7 @@
     if (hidden) {
       var wrap = document.getElementById("ai-companion-fab-wrap");
       if (wrap) wrap.classList.add("buddy-hidden");
+      pauseBuddySprite(true);
       setRestoreTab(true);
     }
     $("#ai-companion-hide").on("click", function (e) { e.stopPropagation(); hideBuddy(); });
@@ -1448,6 +1537,7 @@
       if (badge) badge.hidden = false;
       return;
     }
+    triggerBuddySprite("waving");
     if (buddyReducedMotion()) return;
     wrap.classList.remove("buddy-lettering");
     void wrap.offsetWidth;   // 强制重排，连发两封也能重播动画
@@ -1793,6 +1883,7 @@
     // 发送期间禁止录音：转写结果无处安放（输入框已清空、上一条正在落库）
     if (micBtnEl) micBtnEl.disabled = true;
     $("#ai-companion-fab").addClass("buddy-thinking").removeClass("buddy-sleep");
+    setBuddySpriteBaseState("thinking");
     var started = Date.now();
     var $msg = $('<div class="ai-chat-msg assistant"><span class="ai-chat-typing">' + mbT("Thinking") +
       ' · <span class="ai-thinking-elapsed">0s</span></span></div>')
@@ -1816,6 +1907,7 @@
     }
     if (activeThinking === thinking) activeThinking = null;
     $("#ai-companion-fab").removeClass("buddy-thinking");
+    syncBuddySpriteBaseState();
   }
 
   function sendMessage() {
@@ -1939,6 +2031,7 @@
             conversationIdFromFinal = obj.conversationId || null;
             break;
           case "error":
+            triggerBuddySprite("failed");
             fullText += (fullText ? "\n" : "") + "⚠ " + (obj.message || mbT('AI service error'));
             $msg.html(renderMarkdown(fullText));
             scrollMessages();
@@ -1956,6 +2049,7 @@
     function finishMessage(errMsg) {
       stopThinking(thinking);
       if (errMsg) {
+        triggerBuddySprite("failed");
         var prefix = fullText ? "\n" : "";
         fullText += prefix + "⚠ " + errMsg;
         $msg.html(renderMarkdown(fullText));

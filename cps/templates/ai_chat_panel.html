@@ -12,6 +12,7 @@
     <button id="ai-companion-fab" title="{{_('AI Companion')}}" aria-label="{{_('AI Companion')}}">
       <span id="ai-companion-fab-text">AI</span>
       <img id="ai-companion-fab-img" alt="" draggable="false">
+      <canvas id="ai-companion-fab-sprite" width="192" height="208" aria-hidden="true" hidden></canvas>
     </button>
     {% if current_user.is_authenticated %}
     {# R243：信封只表达“最近一次成功计数 > 0”；pointer-events:none 保证拖拽与点击仍归 FAB。 #}
@@ -168,4 +169,5 @@
 {# R227 语音输入：麦克风链路与口语陪练同源（WebAudio 采集 → 16k wav → ASR），
    必须先于 ai_chat.js 载入，后者只负责把按钮挂上去并把转写结果填进输入框。 #}
 <script src="{{ url_for('static', filename='js/learning-voice.js') }}"></script>
+<script src="{{ url_for('static', filename='js/buddy-sprite.js') }}"></script>
 <script src="{{ url_for('static', filename='js/ai_chat.js') }}"></script>
